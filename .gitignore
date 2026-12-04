@@ -16,3 +16,4 @@ node_modules/
 evals/results/
 **/evals/results/
 *.swp
+.claude/
