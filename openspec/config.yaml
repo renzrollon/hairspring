@@ -1,0 +1,53 @@
+schema: spec-driven
+
+context: |
+  Product: re-skills, a catalogue of 35 requirements-engineering Agent Skills plus 3 primitives
+  (skills/<stage>/<skill>/SKILL.md), aligned with the IREB CPRE Foundation Level, and a
+  stdlib-only Python 3.9+ package packages/re-lint (CLI re-lint) holding every deterministic check.
+  Architecture snapshot: openspec/initial-architecture.md.
+  Constraints:
+  - packages/re-lint/src/re_lint/ is the source of truth; files with a "VENDORED from" header are
+    never edited, they are regenerated with python3 tools/vendor_scripts.py.
+  - re-lint and every script stay stdlib-only, Python 3.9+; each command module exposes
+    build_parser/run/main and imports only the stdlib and reqio. Exit codes: 0 clean,
+    1 findings or refusal, 2 usage/schema/parse error.
+  - docs/tooling-contract.md must change in the same change as any re-lint CLI behavior; --help wins.
+  - Lint rule IDs are stable and never renamed.
+  - Skills follow docs/authoring-guide.md: SKILL.md under 150 lines (model-invoked, primitives) or
+    500 lines (user-invoked), agent-neutral text, US spelling, at least 3 evals incl. one adversarial-*.
+  - Never paste IREB, ISO or Volere text; cite section numbers and names.
+  - Mutations to a user's requirement register are opt-in (--apply, --force) and rows are never deleted.
+  - Examples use the loyalty-points sample project (examples/loyalty-points/BRIEF.md).
+  Gates: pytest -q packages/re-lint/tests tests; tools/vendor_scripts.py --check --strict;
+  tools/validate_catalogue.py; tools/validate_catalogue.py --check-docs.
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
