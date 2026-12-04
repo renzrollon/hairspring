@@ -125,4 +125,4 @@ Add the linter to pull requests touching `requirements/` (copy [`docs/ci/require
 | Requirements that must live in Jira / GitHub Issues / Azure DevOps | `/issue-sync` |
 | A customer on DOORS or Polarion | `/reqif-bridge` |
 
-The full catalogue with every skill's work product is in [`docs/catalogue.md`](catalogue.md); how the skills feed each other is in [`docs/pipeline.md`](pipeline.md).
+The full catalogue with every skill's work product is in [`docs/catalogue.md`](catalogue.md); how the skills feed each other is in [`docs/pipeline.md`](pipeline.md). Each skill has a how-to guide with an example in [`docs/guides/`](guides/README.md).

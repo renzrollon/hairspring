@@ -84,7 +84,7 @@ Two kinds of skill. **User-invoked** skills (`/name`) are orchestrators that you
 | **7 Integration** | `/to-openspec` P1 · `/issue-sync` P1 · `/reqif-bridge` P2 |
 | Primitives | `re-interview` (how every skill asks questions) · `re-ids` (IDs and attributes) · `re-templates` (schema and workspace layout) |
 
-The generated catalogue, with each skill's work product and IREB anchor, is in [docs/catalogue.md](docs/catalogue.md). The hand-off graph is in [docs/pipeline.md](docs/pipeline.md).
+The generated catalogue, with each skill's work product and IREB anchor, is in [docs/catalogue.md](docs/catalogue.md). The hand-off graph is in [docs/pipeline.md](docs/pipeline.md). A how-to guide for each skill, with a diagram and a worked example, is in [docs/guides/](docs/guides/README.md).
 
 ## Requirements quality as a CI gate
 
