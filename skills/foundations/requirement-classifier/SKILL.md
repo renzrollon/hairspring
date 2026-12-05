@@ -18,7 +18,7 @@ metadata:
   invocation: model
   priority: P1
   ireb-anchor: "CPRE FL Handbook 1.2 §1.2, §4.2.1"
-  inputs-from: "artifact-mining, interview-guide, clarifying-questions, elicitation-workshop, observation-protocol"
+  inputs-from: "artifact-mining, clarifying-questions"
   outputs-to: "requirement-phrasing, quality-requirements, constraints-register, clarifying-questions, conflict-detector"
   work-product: "requirements/classification.md"
   version: "0.1.0"
@@ -38,7 +38,7 @@ Mixed input is the norm: a PRD paragraph holds a business rule, a performance wi
 
 | Input | Required | Usually produced by |
 | --- | --- | --- |
-| Statements: pasted text, a ticket, a transcript, a capture sheet or `candidates.csv` | yes | `artifact-mining`, `interview-guide`, `clarifying-questions`, `elicitation-workshop`, `observation-protocol` |
+| Statements: pasted text, a ticket, a transcript, a capture sheet or `candidates.csv` | yes | `artifact-mining`, `clarifying-questions` |
 | `requirements/glossary.md` | no | `glossary` |
 | `requirements/requirements.csv` (to spot duplicates) | no | `requirement-phrasing` |
 | `requirements/schema.json` | no (defaults apply) | `re-setup` |

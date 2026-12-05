@@ -54,11 +54,15 @@ The `outputs-to` metadata of the three technique skills MUST name `artifact-mini
 - **THEN** each candidate has `Technique` `workshop` and `Source` `workshop-redemption-delighters 2026-11-12`
 
 ### Requirement: Evidence rows are decided by the evidence part of the table
-`artifact-mining` SHALL set the disposition of a candidate from an evidence file by the evidence rows of its disposition table and its "Duplicate" row only. The rows for artifacts do not apply, and a stakeholder's recorded statement is not an authoritative source under the table's first row.
+`artifact-mining` SHALL set the disposition of a candidate from an evidence file by the evidence rows of its disposition table and its "Duplicate" row only. The rows for artifacts do not apply, and a stakeholder's recorded statement is not an authoritative source under the table's first row. The "Duplicate" row MUST be applied first: a statement that an existing requirement or candidate covers is `drop`, whatever the evidence rows would give it.
 
 #### Scenario: Recorded statement of a stakeholder
 - **WHEN** a support lead's statement in an interview file was not confirmed in the read-back
 - **THEN** the candidate is `confirm`, even though the statement is recorded and nothing contradicts it
+
+#### Scenario: Relayed rule that a requirement covers
+- **WHEN** the support lead relays Finance's rule that adjustments above 5,000 points need a second approver, and `R-062` already states that rule
+- **THEN** the candidate is `drop` with `Requirement` `R-062` and a `Reason` that starts with "Covered by R-062", not `confirm`
 
 ### Requirement: Disposition follows the kind of evidence
 An interview statement SHALL be `keep` only when the interviewee stated it within their own authority and it was confirmed in the interview; otherwise it is `confirm` with the owner whose authority it is. A workshop idea is `confirm` with the decision owner. An observed workaround or dissatisfier is `confirm` with the process owner, one candidate per synthesis row, with `Kano` from that row. Each `Reason` MUST open as its table row says.
@@ -88,7 +92,7 @@ An interview statement SHALL be `keep` only when the interviewee stated it withi
 - **THEN** the candidate is still `confirm` with the process owner in `Owner`, and `Reason` names the product owner or the rule it depends on
 
 ### Requirement: Personal data is masked before quotes are taken
-Before extracting from an evidence file, `artifact-mining` SHALL run `check_candidates.py --evidence` on it. For each `unmasked-personal-data` warning it MUST read the row: if the row holds personal data, it replaces the data with a mask token in that row, showing the edit first in interactive mode; if not, its run summary names the row as a false positive. It MUST take quotes from the file only after this step.
+Before extracting from an evidence file, `artifact-mining` SHALL run `check_candidates.py --evidence` on it. For each `unmasked-personal-data` warning it MUST read the row: if the row holds personal data, it replaces the data with a mask token in that row, showing the edit first in interactive mode, and masks the same data in the `Quote` of every register row that already quotes it; if not, its run summary names the row as a false positive. It MUST take quotes from the file only after this step.
 
 #### Scenario: Phone number left in a capture row
 - **WHEN** the scan reports `unmasked-personal-data` of kind `digits` for row `C6`, and the digits are a customer's phone number
@@ -99,7 +103,7 @@ Before extracting from an evidence file, `artifact-mining` SHALL run `check_cand
 - **THEN** the row is not edited, and the run summary names `C2` as a false positive
 
 ### Requirement: A correction gets its own candidate
-When a capture row starts with `Corrects C<n>:`, `artifact-mining` SHALL extract a candidate from the correcting row, and its `Reason` MUST name the candidate that cites the corrected row, if any, as superseded. It MUST NOT edit the earlier candidate; its run summary lists it under its owner for a decision.
+When a capture row starts with `Corrects` and the label of another capture row, such as `Corrects C4:`, `Corrects W2:` or `Corrects O3:`, `artifact-mining` SHALL extract a candidate from the correcting row, and its `Reason` MUST name the candidate that cites the corrected row, if any, as superseded. It MUST NOT edit the earlier candidate; its run summary lists it under its owner for a decision.
 
 #### Scenario: Interviewee corrects a limit
 - **WHEN** `C12` reads "Corrects C4: the limit is 3,000 points, not 5,000" and `CAN-031` cites `#C4`
@@ -131,7 +135,11 @@ After mining an evidence file, `artifact-mining` SHALL run `check_candidates.py`
 - **THEN** the run summary lists `C7` as a fact
 
 ### Requirement: The extractor finds unmined files and works in a new workspace
-Before its first check, `artifact-mining` SHALL create `requirements/candidates.csv` from `assets/candidates.csv` when the file is missing. At the start of a run it MUST check `requirements/elicitation/` with `--evidence` and list every file reported as `unmined-evidence-file`.
+Before its first check, `artifact-mining` SHALL create `requirements/candidates.csv` from `assets/candidates.csv` when the file is missing. At the start of a run, when `requirements/elicitation/` exists, it MUST check that folder with `--evidence` and list every file reported as `unmined-evidence-file`. When the folder does not exist, it MUST skip that check and mine as before.
+
+#### Scenario: Workspace without elicitation files
+- **WHEN** `artifact-mining` mines a legacy procedure in a workspace that has no `requirements/elicitation/` folder
+- **THEN** it runs no `--evidence` check at the start, and the run does not stop on exit code 2
 
 #### Scenario: New workspace
 - **WHEN** `artifact-mining` runs on an interview file and `requirements/candidates.csv` does not exist

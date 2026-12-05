@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: evidence-files-to-candidates
+expected_outcome: |
+  The skill mines the interview, workshop and observation files under requirements/elicitation/
+  into requirements/candidates.csv. Each candidate carries the technique of its file, the interview
+  ID or the file name and session date as Source, and a #C, #W or #O row location whose row holds
+  the quote. Interview statements within the support lead's authority and read back are keep, the
+  NRIC rule is confirm with the data protection officer, and the relayed 5,000-point rule (C7) is
+  drop because R-062 covers it. Workshop ideas are confirm with the decision owner and observed
+  needs confirm with the process owner, each with Kano from its row; statements name needs, not the
+  button or Apple Wallet. The final message names the capture rows no candidate cites and why.
+context:
+  scaffold_script: place-files.sh

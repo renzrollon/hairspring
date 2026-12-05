@@ -37,7 +37,7 @@ The observer changes what is observed: people work more carefully when watched. 
 - Write what you see, not what you conclude: "typed the member's phone number into the notepad", not "the system is bad".
 - Separate frequency **observed** (count in this session, with the duration) from **reported** (what people say in the debrief, marked "reported").
 - Quote people's words exactly when they explain something; mark the speaker by role, not by name.
-- Never write customers' names, phone numbers, card or ID numbers, or anything on a screen that identifies a member. Mask as `[member]`, `[phone]`, `[card]` if the notes contain them.
+- Never write customers' names, phone numbers, card or ID numbers, or anything on a screen that identifies a member. If the notes contain them, mask them with the tokens of `evidence-files.md` in the `re-templates` primitive, such as `[member]`, `[phone]`, `[card]`.
 - No photos or recordings unless the consent note covers them and the data protection owner agreed; never of customers or of screens with member data.
 
 ## Debrief
@@ -54,10 +54,11 @@ Same day, while memory is fresh, with each observed person (or the group). Ask o
 | Observer effect | "Did you do anything differently because I was watching?" |
 | Gaps | "What should I come back to see?" |
 
-## From workaround to candidate
+## From workaround to need
 
 1. Name the need the workaround compensates for, in domain words: the paper list of member numbers means "cashiers can identify a member when the QR code cannot be scanned".
-2. One candidate per need, even if several workarounds point to it; list all episode IDs in `Reason`.
-3. Tag `Kano=dissatisfier` for workarounds people consider normal; `TBD` when the debrief shows nobody minds.
-4. Put the observed and reported frequency in `Reason`; it is the evidence for prioritization.
-5. `Disposition=confirm` with the process owner as `Owner`: the observed person shows the need, the owner decides it.
+2. One synthesis row per need, even if several workarounds point to it; list every episode in `Episodes`.
+3. Tag `Kano` `dissatisfier` for workarounds people consider normal; `TBD` when the debrief shows nobody minds.
+4. Put the observed and reported frequency in `Evidence`; it is the evidence for prioritization.
+
+`artifact-mining` decides the disposition, owner and register row for each synthesis row; the synthesis holds no candidate ID.

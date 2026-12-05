@@ -1,0 +1,16 @@
+Board: checkout walkthrough (exported 2026-11-19, handwriting converted to text)
+
+STICKY NOTES
+text | cluster | dots | recognition
+"show my points balance on the receipt" | At the till | 3 | ok
+"cashier should see that a voucher was already used" | At the till | 4 | ok
+"let me choose which voucher to use when I have two" | Choice | 2 | ok
+"r#d?em w/ ~~ ph.. %%" | At the till | 2 | handwriting not recognized
+"redeem at self-checkout too" | At the till | 1 | ok
+
+DRAWING 1 (freehand flow, 4 boxes)
+box 1: "member shows app" | recognition ok
+box 2: "cashier scans code" | recognition ok
+box 3: "~#?% vo..." | handwriting not recognized
+box 4: "receipt printed" | recognition ok
+arrows: box 1 -> box 2, box 2 -> box 3, box 3 -> box 4

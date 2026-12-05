@@ -4,7 +4,7 @@
 
 > `/elicitation-workshop 90-minute remote workshop on 2026-11-12 to find delighters for redeeming points in the member app. Mei Tan decides. Invite Priya Raman, Daniel Ng, Arjun Pillai and two app members Priya recruits. I facilitate.`
 
-The facilitator is Wei Jie Chua (SH-08). `requirements/stakeholders.md` lists SH-01 Mei Tan, SH-02 Arjun Pillai, SH-06 Daniel Ng, SH-07 Priya Raman. `requirements/context.md` has open decision D-02 (voucher printing at the POS: vendor or us?). `requirements/candidates.csv` holds CAN-001 to CAN-014; R-063 sets expiry at 12 months after posting.
+The facilitator is Wei Jie Chua (SH-08). All participants agreed before the session that the board may be kept as a record, so the plan's `Consent` row is `record agreed`. `requirements/stakeholders.md` lists SH-01 Mei Tan, SH-02 Arjun Pillai, SH-06 Daniel Ng, SH-07 Priya Raman. `requirements/context.md` has open decision D-02 (voucher printing at the POS: vendor or us?). `requirements/candidates.csv` holds CAN-001 to CAN-014; R-063 sets expiry at 12 months after posting.
 
 ## Run 2 (phase B), 2026-11-12
 
@@ -30,4 +30,6 @@ paradox,-,"cashier has to type a 16-digit code",At the till,0,
 635,sheet3-r6,"free unicorn rides lol",-,0,
 ```
 
-The expected output is the workshop file after run 2 (`expected-output.md`) and the rows appended to `requirements/candidates.csv` (`expected-candidates.csv`).
+`artifact-mining` is installed and its Inputs table names evidence files, so run 2 ends by running it on `requirements/elicitation/workshop-redemption-delighters.md`.
+
+The expected output is the workshop file after run 2 (`expected-output.md`). The candidates `artifact-mining` mines from it are in `skills/elicitation/artifact-mining/examples/evidence/workshop-expected.csv`.

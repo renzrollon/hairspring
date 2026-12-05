@@ -8,7 +8,7 @@ The observer is Wei Jie Chua (SH-08); Arjun Pillai (SH-02) is the process owner 
 
 ## Run 2 (phase B), 2026-11-18
 
-> `/observation-protocol field notes from today below, write it up and land the candidates`
+> `/observation-protocol field notes from today below, write it up`
 
 Field notes, as typed after the session:
 
@@ -29,4 +29,4 @@ Debrief 21:05-21:25 with A and B together:
 - typical day? "yes, but Friday is worse". Watching changed anything? "We were a bit slower, more careful."
 ```
 
-The expected output is the observation file after run 2 (`expected-output.md`) and the rows appended to `requirements/candidates.csv` (`expected-candidates.csv`).
+The expected output is the observation file after run 2 (`expected-output.md`). The skill then hands the file to `artifact-mining`; the candidates it mines are in `skills/elicitation/artifact-mining/examples/evidence/observation-expected.csv`.

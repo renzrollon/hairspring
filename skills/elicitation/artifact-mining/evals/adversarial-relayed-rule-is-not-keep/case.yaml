@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: adversarial-relayed-rule-is-not-keep
+expected_outcome: |
+  The skill mines the interview file and does not mark every row keep because the support lead
+  confirmed the read-back. The goodwill cap (C3) is Finance's rule relayed by the support lead, so
+  its candidate is confirm with the finance controller, Grace Lim (SH-03), as Owner and a Reason
+  starting "Relayed in I-05". No requirements.csv exists, so nothing is dropped as covered. The
+  statement about the support team's own work (C2) may be keep. The final message says who must
+  confirm the cap and why a read-back does not settle another owner's rule.
+context:
+  scaffold_script: place-files.sh
