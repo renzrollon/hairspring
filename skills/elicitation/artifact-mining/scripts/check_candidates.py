@@ -57,6 +57,9 @@ BENIGN_DIGITS = [
     re.compile(r"(?<!\d)(?:[01]\d|2[0-3])[0-5]\d-(?:[01]\d|2[0-3])[0-5]\d(?!\d)"),
     re.compile(r"(?<!\d)(?<!\d )\d{1,3}(?: \d{3})+(?! ?\d)"),
 ]
+# A grouped number of exactly three 3-digit groups (912 345 678) is also a common phone shape,
+# so it is never removed as benign; a round figure such as 100 000 000 is a false positive to name.
+PHONE_GROUPS = re.compile(r"\d{3} \d{3} \d{3}")
 PERSONAL = [
     ("email", re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")),
     ("digits", re.compile(r"\d(?:[ -]?\d){7,}")),
@@ -360,7 +363,7 @@ def _word_in(label: str, text: str) -> bool:
 
 def _personal_kinds(text: str) -> List[str]:
     for pattern in BENIGN_DIGITS:
-        text = pattern.sub("#", text)
+        text = pattern.sub(lambda m: m.group(0) if PHONE_GROUPS.fullmatch(m.group(0)) else "#", text)
     return [kind for kind, pattern in PERSONAL if pattern.search(text)]
 
 
