@@ -34,4 +34,6 @@ read-back: phone/card lookup yes, receipt search yes, reason list yes, NRIC yes 
 close: talk to Grace about the threshold; read the support playbook "Loyalty cases v4"
 ```
 
-The expected output is the interview file `requirements/elicitation/interview-support-lead.md` after run 2 (`expected-output.md`) and the rows appended to `requirements/candidates.csv` (`expected-candidates.csv`).
+Consent is `notes only`, so the file gets capture rows and no transcript. Names of people in the capture rows are masked as `[name]` with the role from `stakeholders.md`; header and owner cells keep `name (SH-nn)`.
+
+The expected output is the interview file `requirements/elicitation/interview-support-lead.md` after run 2 (`expected-output.md`). The file holds no candidate IDs. Run 2 ends by handing the file to `artifact-mining`; the candidates it mines from this file are in that skill's `examples/evidence/interview-expected.csv`.

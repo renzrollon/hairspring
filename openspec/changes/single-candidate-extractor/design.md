@@ -93,7 +93,7 @@ The register points at the evidence; the evidence never points back. No skill wr
 
 Phase A of `interview-guide` still names candidates that already exist (the Prepare list, the `Feeds` cell of a goal, the closed questions of block 3b), so the interview confirms them. Those are references to earlier work, not back-links, and they stay.
 
-A correction is a new capture row whose statement starts with `Corrects C<n>:`; the corrected row is unchanged. The one edit allowed after capture is replacing personal data with a mask token, and any skill that finds unmasked personal data in an evidence row may make it.
+A correction is a new capture row of the same technique whose wording starts with `Corrects` and the label of the row it corrects: `Corrects C4:`, `Corrects W2:` or `Corrects O3:`. The corrected row is unchanged. The one edit allowed after capture is replacing personal data with a mask token, and any skill that finds unmasked personal data in an evidence row may make it. A row that a register row already quotes is the exception: only `artifact-mining` masks it, and in the same step it puts the same token in place of the same data in that register row's `Quote`. The quote then still matches, because a mask in a quote acts as a gap, and the register no longer holds the value.
 
 Alternative: `artifact-mining` fills the `Candidate` column, which workspace rule 2 would allow. Rejected for the reason above.
 
@@ -108,15 +108,15 @@ Alternative: `artifact-mining` fills the `Candidate` column, which workspace rul
 | Workshop idea | `confirm`, owner = decision owner; `Kano` from the capture row | "Workshop idea, n votes ..." |
 | Observed workaround or dissatisfier: one candidate per synthesis row, citing its first episode and naming the others in `Reason` | `confirm`, owner = process owner; `Kano` from the synthesis row | "Observed n in h, reported ..." |
 
-A row from an evidence file is decided by these four rows and the "Duplicate" row only. The first row of the existing table loses "a stakeholder's recorded statement" from its list of authoritative sources, so one input no longer matches two rows. The existing "Duplicate of an existing requirement" row already says `drop` with the ID. It now applies to interviews too, which replaces `R-nnn (existing)` in the interview summary.
+A row from an evidence file is decided by these four rows and the "Duplicate" row only, and "Duplicate" is applied first: a statement that an existing requirement or candidate already covers is `drop`, whoever stated it and whether or not it was relayed or confirmed. The four rows decide the rest. Interview row `C7` of the example is relayed from Finance and covered by R-062, so it is `drop`. The first row of the existing table loses "a stakeholder's recorded statement" from its list of authoritative sources, so one input no longer matches two rows. The existing "Duplicate of an existing requirement" row already says `drop` with the ID. It now applies to interviews too, which replaces `R-nnn (existing)` in the interview summary.
 
 What stays with the technique skill is the evidence judgment: the observation synthesis names the need, lists its episodes, gives the observed and reported frequency, and tags `Kano` `dissatisfier`, or `TBD` when the debrief shows nobody minds. `observation-guide.md` keeps those four points and hands the disposition, owner and register row to `artifact-mining`.
 
-Before extracting from an evidence file, `artifact-mining` runs `check_candidates.py --evidence` on it. For each `unmasked-personal-data` warning it reads the row and decides. If the row holds personal data, it replaces the data with a mask token in the evidence row: the permitted edit, shown before writing in interactive mode. If it does not, the run summary names the row as a false positive. Quotes are taken only after that, so a quote never holds a value the row no longer contains.
+Before extracting from an evidence file, `artifact-mining` runs `check_candidates.py --evidence` on it. For each `unmasked-personal-data` warning it reads the row and decides. If the row holds personal data, it replaces the data with a mask token in the evidence row: the permitted edit, shown before writing in interactive mode. When a register row already quotes that data, the same step masks it in that `Quote` too (decision 4). If it does not, the run summary names the row as a false positive. Quotes are taken only after that, so a quote never holds a value the row no longer contains.
 
-A correction row (`Corrects C<n>:`) gets its own candidate, whose `Reason` names the candidate that cited the corrected row ("Supersedes CAN-nnn ..."). The earlier candidate is not edited; the run summary lists it under its owner for a decision.
+A correction row (`Corrects C4:`, `Corrects W2:`, `Corrects O3:`) gets its own candidate, whose `Reason` names the candidate that cited the corrected row ("Supersedes CAN-nnn ..."). The earlier candidate is not edited; the run summary lists it under its owner for a decision.
 
-Step 1 creates `requirements/candidates.csv` from `assets/candidates.csv` when it is missing, before the first check, so the evidence checks run in a new workspace. It also runs `--evidence requirements/elicitation/` and lists every file reported as `unmined-evidence-file`.
+Step 1 creates `requirements/candidates.csv` from `assets/candidates.csv` when it is missing, before the first check, so the evidence checks run in a new workspace. When `requirements/elicitation/` exists, it also runs `--evidence requirements/elicitation/` and lists every file reported as `unmined-evidence-file`. When the folder does not exist it skips that check, since a missing `--evidence` path is exit 2. That is the usual state when mining code or documents, and the state of the three existing `artifact-mining` eval fixtures.
 
 ### 6. Verifier changes
 
@@ -128,9 +128,16 @@ All in `skills/elicitation/artifact-mining/scripts/check_candidates.py`.
 - **`uncited-capture-row`** (info). Labels `C`, `W`, `O`. Cited means: a register row whose Location path equals the evidence path has the label as anchor, or holds it as a whole word in Reason. A label in two tables is reported once.
 - **`unmined-evidence-file`** (info). A file with capture rows of which none is cited gets this one finding in place of one `uncited-capture-row` per row.
 - **`no-capture-rows`** (info). A file with no capture row, such as a planned session or the wrong file.
+- **Template rows.** A labeled row whose cells after the label are all empty or placeholders (trimmed text that starts with `{` and ends with `}`) is a template row. It is not a capture row, is not counted and is not scanned, so a planned session that still holds the template's `C1` row gets `no-capture-rows`, not `unmined-evidence-file`.
 - **Counts.** Text mode prints one line per evidence file: `evidence <path>: <c> capture rows, <l> labeled rows checked`. JSON gains `evidence`, a list of `{file, capture_rows, labeled_rows}`.
-- **`unmasked-personal-data`** (warning, D8). Scans labeled rows only. Before matching it removes ISO dates, year ranges (`2024-2025`), 24-hour clock ranges (`0800-2200`) and numbers grouped in thousands by single spaces (`10 000 000`). Patterns: an email address; `\d(?:[ -]?\d){7,}`; `\b[STFGM]\d{7}[A-Z]\b`. The message names the kind and the column header of the cell, never the match. Header tables, unlabeled tables, prose lines and Mermaid blocks are not scanned; the reference lists them.
-- **Finding shape.** `Finding` gains `file`. JSON prints it on every finding. Text mode already prints a file before the line number; it now prints the evidence file for evidence findings.
+- **`unmasked-personal-data`** (warning, D8). Scans labeled rows only. Before matching it removes these shapes, in this order, each only where no digit touches it:
+  - ISO date: `(?<!\d)(?:19|20)\d\d-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])(?!\d)`
+  - year range: `(?<!\d)(?:19|20)\d\d-(?:19|20)\d\d(?!\d)` (`2024-2025`)
+  - 24-hour clock range: `(?<!\d)(?:[01]\d|2[0-3])[0-5]\d-(?:[01]\d|2[0-3])[0-5]\d(?!\d)` (`0800-2200`)
+  - grouped thousands: `(?<!\d)(?<!\d )\d{1,3}(?: \d{3})+(?! ?\d)` (`10 000 000`)
+
+  A phone number written `9123-4567` matches neither range, because `91` is neither a year prefix nor an hour, and `1 415 555 0123` is not grouped thousands, because a space and a digit follow the groups. Both stay and are reported. Patterns: an email address; `\d(?:[ -]?\d){7,}`; `\b[STFGM]\d{7}[A-Z]\b`. The message names the kind and the column header of the cell, never the match. Header tables, unlabeled tables (the observation synthesis is one), prose lines and Mermaid blocks are not scanned; the reference lists them.
+- **Finding shape.** `Finding` gains `file`. JSON prints it on every finding. Text mode already prints a file before the line number; it now prints the evidence file for evidence findings. A finding about a whole evidence file (`unmined-evidence-file`, `no-capture-rows`) has line 1 and an empty id, as the register's `header` findings do.
 - **Mask list (D6).** `MASK` is unchanged. A test compares its nine tokens with the `## Mask tokens` line of `evidence-files.md`.
 
 ### 7. Hand-off (D7)
@@ -170,10 +177,10 @@ Standard. The change is about skill text; the verifier's tests are written with 
 - [Digit runs flag order and ticket numbers] → Warning severity, exit code unchanged. The extractor reads the row and either masks it or names it as a false positive. Dates, year and clock ranges and grouped thousands are removed before matching.
 - [Names are not detected] → The rule and the reference say so; masking at capture stays the control.
 - [A technique skill now depends on `artifact-mining` to reach candidates and the personal-data scan] → Before this change a technique skill wrote candidates without it. The hand-off checks capability, names the missing or outdated skill, says the scan did not run, and `--evidence requirements/elicitation/` lists any file left unmined.
-- [`docs/guides/` and `openspec/` are untracked] → D11: the baseline is committed on its own, on a branch off `main`, before the ship run. The change then ships as a second commit whose diff holds only its own edits, including the five guides of task 3.6. Ship does not start until that baseline commit exists.
+- [`docs/guides/` and `openspec/` were untracked] → D11: the baseline is on `main` as `5431d02` (`docs/guides/` and the two link edits) and `e81039a` (`openspec/`). The change ships as its own commit on a branch off `main`, whose diff holds only its own edits, including the five guides of task 3.6.
 - [Eval behavior is unverified until someone runs the evals] → The final task reports that no eval was run.
 - [Consent default may be too strict for teams that already keep transcripts] → D10. The default is the conservative one, and a team that keeps transcripts records `record agreed` once per session. An older file that says `audio recording agreed` keeps capture rows only: agreeing to a recording is not agreeing to keep a transcript in a shared repository.
 
 ## Migration Plan
 
-No data migration. Existing evidence files and registers stay valid, with one exception: a register whose `#C`, `#W`, `#O`, `#T` or `#N` anchor into a Markdown file names no row, or whose quote sits in another row, fails until the Location is corrected. A `Candidate` column in an older evidence file is left alone. Rollback is a revert; no file format on disk changes shape in a way older skills cannot read.
+No data migration. Existing evidence files and registers stay valid, with one exception: a register whose `#C`, `#W`, `#O`, `#T` or `#N` anchor into a Markdown file names no row, or whose quote sits in another row, fails until the Location is corrected. A row that a candidate already quotes and that is later masked by hand, without the matching `Quote` edit of decision 4, fails with `quote-not-found` until the same mask is put in the `Quote`. A `Candidate` column in an older evidence file is left alone. Rollback is a revert; no file format on disk changes shape in a way older skills cannot read.

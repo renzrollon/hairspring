@@ -2,13 +2,13 @@
 
 | Stage | Invocation | Priority | Work product |
 | --- | --- | --- | --- |
-| Elicitation | user (you start it with `/elicitation-workshop`; Claude Code plugin: `/re-skills:elicitation-workshop`; Codex: `$elicitation-workshop`). Argument hint: `[objective, duration, participants, remote or on-site] or [board export]` | P2 | `requirements/elicitation/workshop-<slug>.md`, appended rows in `requirements/candidates.csv` |
+| Elicitation | user (you start it with `/elicitation-workshop`; Claude Code plugin: `/re-skills:elicitation-workshop`; Codex: `$elicitation-workshop`). Argument hint: `[objective, duration, participants, remote or on-site] or [board export]` | P2 | `requirements/elicitation/workshop-<slug>.md` |
 
 Skill definition: [`skills/elicitation/elicitation-workshop/SKILL.md`](../../skills/elicitation/elicitation-workshop/SKILL.md)
 
 ## What it does
 
-It works in two phases. Phase A designs the workshop: objective, participants with a role gap check, technique selection (brainstorming, brainstorming paradox, 6-3-5 brainwriting, six thinking hats, morphological matrix, story mapping), a time-boxed agenda, facilitation notes and a parking lot. Phase B captures a board export: every idea lands as a candidate with a Kano tag in `requirements/candidates.csv`.
+It works in two phases. Phase A designs the workshop: objective, participants with a role gap check, technique selection (brainstorming, brainstorming paradox, 6-3-5 brainwriting, six thinking hats, morphological matrix, story mapping), a time-boxed agenda, facilitation notes and a parking lot. Phase B captures a board export: every idea becomes a Kano-tagged capture row in the same file, with an optional board record and any drawn diagrams transcribed as Mermaid. It then hands the file to [`artifact-mining`](artifact-mining.md), which mines the candidates and is the only skill that writes `requirements/candidates.csv`.
 
 ## When to use it
 
@@ -30,7 +30,9 @@ It works in two phases. Phase A designs the workshop: objective, participants wi
 - **The technique fits the goal and the group.** The plan lists at least two options considered, with one line on why each was chosen or not.
 - **Missing roles are flagged.** The agent names who the topic needs but is not invited, for example security or finance.
 - **Every converge step is planned.** Cluster, dot vote and Kano tagging are in the agenda, so output is ranked and tagged, not a wall of notes.
-- **Nothing on the board is lost or invented.** Each idea gets a candidate or a parking-lot entry with an owner. Ideas that contradict a requirement are parked and routed.
+- **Nothing on the board is lost or invented.** Each idea gets a capture row, a merge, a parking-lot entry with an owner, or is counted as noise. Ideas that contradict a requirement are parked and routed. Unreadable text is written `[illegible]` with an open question.
+- **Consent decides what is kept.** The board is kept as a record (`N<n>` rows) only when `Consent` is exactly `record agreed`. With `notes only`, `TBD` or no field you get capture rows only. A diagram drawn on the board is transcribed whatever the consent says.
+- **Personal data is masked as it is written.** Names, phone numbers, emails, cards and IDs become mask tokens in every row and diagram label.
 
 ## How to use it
 
@@ -39,9 +41,9 @@ It works in two phases. Phase A designs the workshop: objective, participants wi
 3. It builds the agenda (blocks add up to the duration, with a converge step) and facilitation notes, then writes `workshop-<slug>.md` with `Status=planned`. You edit the plan.
 4. Run the workshop.
 5. **Phase B.** Run `/elicitation-workshop capture the board export below for workshop-<slug>` and paste the export: technique, round, note, cluster, dots, Kano.
-6. The agent writes one capture row per idea in the participants' words, merges duplicates, parks off-topic ideas and appends one candidate per kept idea with `Technique=workshop`. It sets `Status=captured` and lists the top-voted ideas and next steps.
+6. The agent reads the `Consent` value, writes the board record only with `record agreed`, transcribes drawn diagrams as Mermaid blocks, and writes one capture row per idea in the participants' words (`W1`, `W2`, ...) with the `N` rows it rests on. It merges duplicates and parks off-topic ideas. It sets `Status=captured`, runs [`artifact-mining`](artifact-mining.md) on the file (or tells you to install it) and lists the top-voted ideas, parking-lot owners and open questions.
 
-**Non-interactive runs:** phase A uses `TBD` for missing frame facts and still produces the full agenda. Phase B captures and lands candidates directly.
+**Non-interactive runs:** phase A uses `TBD` for missing frame facts and still produces the full agenda. Phase B captures directly, then runs `artifact-mining` when it is installed.
 
 ```mermaid
 flowchart TD
@@ -50,8 +52,12 @@ flowchart TD
   C --> D["workshop-slug.md, status planned"]
   D --> E["Run the workshop"]
   E --> F["Board export"]
-  F --> G["Capture rows W1, W2, ..."]
-  G --> H["Candidates with Kano tags,<br/>parking lot with owners"]
+  F --> K["Consent check: board record<br/>only if record agreed"]
+  F --> L["Drawn diagrams as Mermaid"]
+  K --> G["Capture rows W1, W2, ...<br/>with Kano tags"]
+  L --> G
+  G --> P["Parking lot with owners"]
+  G --> H["artifact-mining writes<br/>the candidates"]
   H --> I["requirement-classifier,<br/>prioritization"]
 ```
 
@@ -71,15 +77,15 @@ flowchart TD
 | 1:15 | 10 | Kano | Two Kano questions per voted idea |
 | 1:25 | 5 | Close | Parking lot review |
 
-**Capture (phase B, 2026-11-12), part of the table:**
+**Capture (phase B, 2026-11-12), part of the table.** The header says `Consent: record agreed`, so the file also holds the board record (`N` rows).
 
-| # | Idea (participants' words) | Votes | Kano | Candidate |
+| # | Idea (participants' words) | From | Votes | Kano |
 | --- | --- | --- | --- | --- |
-| W2 | make people print the voucher at a kiosk first | 3 | dissatisfier | CAN-016 |
-| W5 | pay part of the bill with points right at checkout, no voucher | 5 | delighter | CAN-019 |
-| W7 | share points with my family | 6 | delighter | CAN-021 |
+| W2 | make people print the voucher at a kiosk first | N2 | 3 | dissatisfier |
+| W5 | pay part of the bill with points right at checkout, no voucher | N5 | 5 | delighter |
+| W7 | share points with my family | N8, N9 | 6 | delighter |
 
-Duplicate "family pool" merged into W7; one noise note discarded. In total 10 ideas became CAN-015 to CAN-024.
+Duplicate "family pool" merged into W7; one noise note discarded. The file holds 10 capture rows and no candidate ID. `artifact-mining` mines them into CAN-015 to CAN-024, citing `#W2`, `#W5` and so on.
 
 **Parking lot:**
 
@@ -91,9 +97,10 @@ Duplicate "family pool" merged into W7; one noise note discarded. In total 10 id
 
 Next steps include a fraud-path review of CAN-020 and CAN-021 by Lena Koh (SH-05) and a liability review of CAN-019 by Grace Lim (SH-03).
 
-Full example: [`skills/elicitation/elicitation-workshop/examples/`](../../skills/elicitation/elicitation-workshop/examples/)
+Full example: [`skills/elicitation/elicitation-workshop/examples/`](../../skills/elicitation/elicitation-workshop/examples/). The candidates mined from it are in [`artifact-mining`'s `examples/evidence/workshop-expected.csv`](../../skills/elicitation/artifact-mining/examples/evidence/workshop-expected.csv).
 
 ## What comes next
 
+- [`artifact-mining`](artifact-mining.md) on the workshop file: it writes the candidates and checks the file for unmasked personal data.
 - [`requirement-classifier`](requirement-classifier.md) on the new CAN-IDs to refine Kano tags and F/Q/C, then [`prioritization`](prioritization.md) for the top ideas and [`requirement-phrasing`](requirement-phrasing.md) for the ones the owner accepts.
 - Feeds back to [`conflict-detector`](conflict-detector.md) with parked ideas that contradict requirements, [`glossary`](glossary.md) with new terms, [`system-context`](system-context.md) with ideas that move the system boundary, and [`source-inventory`](source-inventory.md) to register the workshop as a source.

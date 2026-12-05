@@ -16,7 +16,7 @@
 - Moves from open to closed questions, so stakeholders first show what matters to them and only then confirm specifics.
 - Uses the quality model as a checklist for the role, which brings out the quality requirements and constraints that stakeholders assume and rarely mention.
 - Confirms understanding by reading the main points back within the interview, and records which points were confirmed.
-- Keeps the stakeholder's words, the interview ID and the capture row with every candidate, so backward traceability starts in the interview.
+- Keeps the stakeholder's words in labeled capture rows under the interview ID, so every candidate `artifact-mining` extracts traces back to a row and backward traceability starts in the interview.
 
 ## What this skill deliberately leaves out
 
