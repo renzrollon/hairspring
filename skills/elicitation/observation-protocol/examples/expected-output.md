@@ -60,13 +60,13 @@ Observer effect: "We were a bit slower, more careful." Day: "yes, but Friday is 
 
 ## Synthesis
 
-| Need | Episodes | Evidence | Kano | Candidate |
-| --- | --- | --- | --- | --- |
-| Cashiers identify a member at the till when the QR code cannot be scanned | O1, O2 | 8 failed scans in 4 h observed; "every shift" reported | dissatisfier | CAN-025 |
-| Points of a purchase whose member was not identified at the till can be added later from the receipt | O2 | 4 notepad entries in 4 h observed, about 15 this week; "every shift" reported | dissatisfier | CAN-026 |
-| A voucher that the app shows as active is accepted at the till | O3 | 2 in 4 h observed; "a few times a week" reported | dissatisfier | CAN-027 |
-| Purchases made while the till cannot reach the loyalty service earn their points when the connection returns | O4 | 1 drop observed; "maybe twice a week" reported | dissatisfier | CAN-028 |
-| Cashiers can tell a member when the points of a purchase will appear | O5 | 3 in 4 h observed; "every shift" reported | dissatisfier | CAN-029 |
+| Need | Episodes | Evidence | Kano |
+| --- | --- | --- | --- |
+| Cashiers identify a member at the till when the QR code cannot be scanned | O1, O2 | 8 failed scans in 4 h observed; "every shift" reported | dissatisfier |
+| Points of a purchase whose member was not identified at the till can be added later from the receipt | O2 | 4 notepad entries in 4 h observed, about 15 this week; "every shift" reported | dissatisfier |
+| A voucher that the app shows as active is accepted at the till | O3 | 2 in 4 h observed; "a few times a week" reported | dissatisfier |
+| Purchases made while the till cannot reach the loyalty service earn their points when the connection returns | O4 | 1 drop observed; "maybe twice a week" reported | dissatisfier |
+| Cashiers can tell a member when the points of a purchase will appear | O5 | 3 in 4 h observed; "every shift" reported | dissatisfier |
 
 Limits of this sample: one store, one Wednesday evening; the cashiers say Friday is worse and that they worked more carefully while watched.
 
@@ -74,7 +74,7 @@ Limits of this sample: one store, one Wednesday evening; the cashiers say Friday
 
 | # | Question | Owner |
 | --- | --- | --- |
-| OQ1 | May cashiers keep members' phone numbers on a paper notepad, and what replaces it until CAN-026 is built? | Farid Osman (SH-04) |
+| OQ1 | May cashiers keep members' phone numbers on a paper notepad, and what replaces it until points can be added later from the receipt? | Farid Osman (SH-04) |
 | OQ2 | Should a second session observe a Friday evening, or another store? | Arjun Pillai (SH-02) |
 | OQ3 | How many points per week are lost through unrecorded scans and network drops? | Daniel Ng (SH-06) |
 | OQ4 | How long are observation notes kept? | Farid Osman (SH-04) |

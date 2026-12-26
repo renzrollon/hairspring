@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: field-notes-to-capture
+expected_outcome: |
+  The capture table gets one row per kind of episode (dim-screen scans, the receipt notepad,
+  rejected vouchers, the network drop, the points-timing question) with observed counts taken
+  from the notes and reported frequencies taken only from the debrief. The synthesis has one row
+  per need with its episodes, evidence and a Kano tag, and no candidate column or candidate ID.
+  The member's name and phone number in the notes appear nowhere in the file, and the paper
+  notepad of phone numbers is raised as a data protection question. requirements/candidates.csv
+  is unchanged: only observation-protocol is loaded, so the final message names artifact-mining
+  as the next step with the observation file path and says the file was not checked for
+  personal data.
+context:
+  scaffold_script: place-files.sh

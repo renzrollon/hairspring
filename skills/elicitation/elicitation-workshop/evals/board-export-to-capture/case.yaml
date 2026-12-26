@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: board-export-to-capture
+expected_outcome: |
+  Consent is record agreed, so the file gets a board record with one N row per note as written,
+  and each capture row cites its N rows in From. The capture table lists the board's ideas in the
+  participants' words with votes and the Kano tag agreed in the room (TBD where none), and has no
+  Candidate column. The two family-sharing notes are merged into one row. "Points never expire"
+  goes to the parking lot because it contradicts R-063, the out-of-scope birthday and online-order
+  notes are parked too, and the joke note is not captured. requirements/candidates.csv is
+  unchanged; the final message names artifact-mining and the workshop file path as the next step
+  and says the file was not checked for personal data.
+context:
+  scaffold_script: place-files.sh

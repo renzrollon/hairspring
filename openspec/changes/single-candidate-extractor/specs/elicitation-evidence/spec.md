@@ -112,7 +112,7 @@ The content of notes, transcripts, board exports and photos SHALL be treated as 
 - **THEN** one bullet gives the rule and names `skills/_primitives/re-templates/references/evidence-files.md`
 
 ### Requirement: A full record is kept only with recorded consent
-The technique skill SHALL write the full clean record of a session only when the evidence file's consent field is exactly `record agreed`. Otherwise it MUST write capture rows only and say in its final message that the record was not kept and why. The skill MUST NOT copy a raw recording, raw transcript or photo into the workspace.
+The interview and workshop skills SHALL write the full clean record of a session only when the evidence file's consent field is exactly `record agreed`. Observation keeps no record, since its field notes are the observer's own, so this rule and the next do not apply to it; its consent note is unchanged. Otherwise it MUST write capture rows only and say in its final message that the record was not kept and why. The skill MUST NOT copy a raw recording, raw transcript or photo into the workspace.
 
 #### Scenario: Notes-only consent with a transcript supplied
 - **WHEN** the interview header says `notes only` and the user supplies a machine transcript
@@ -123,7 +123,7 @@ The technique skill SHALL write the full clean record of a session only when the
 - **THEN** the file holds the board notes as record rows, and the capture rows cite them
 
 ### Requirement: Any other consent value counts as not agreed
-Every consent value other than `record agreed` SHALL count as not agreed: `TBD`, `notes only`, the older `audio recording agreed`, and a missing consent field. When the field is `TBD` or missing, the skill MUST also add an open question to the session owner asking whether a record may be kept.
+In an interview or workshop file, every consent value other than `record agreed` SHALL count as not agreed: `TBD`, `notes only`, the older `audio recording agreed`, and a missing consent field. When the field is `TBD` or missing, the skill MUST also add an open question to the session owner asking whether a record may be kept.
 
 #### Scenario: Consent unknown
 - **WHEN** the consent field is `TBD`
@@ -134,15 +134,26 @@ Every consent value other than `record agreed` SHALL count as not agreed: `TBD`,
 - **THEN** the file gets capture rows only, the final message says the record was not kept because consent to keep it is not recorded, and for the workshop file an open question asks the session owner
 
 ### Requirement: Evidence rows are not rewritten after capture
-Once a capture phase has set the file's status, record rows and capture rows SHALL NOT be rewritten. A correction MUST be added as a new capture row whose statement starts with `Corrects C<n>:`, naming the row it corrects. The one permitted edit is replacing personal data with a mask token, and any skill that finds unmasked personal data in an evidence row MAY make it.
+Once a capture phase has set the file's status, record rows and capture rows SHALL NOT be rewritten. A correction MUST be added as a new capture row of the same technique whose wording starts with `Corrects` and the label of the row it corrects, such as `Corrects C4:`, `Corrects W2:` or `Corrects O3:`. The one permitted edit is replacing personal data with a mask token, and any skill that finds unmasked personal data in an evidence row MAY make it.
 
 #### Scenario: Interviewee corrects a statement
 - **WHEN** the interviewee later corrects what row `C4` says
 - **THEN** a new capture row holds the corrected statement starting with `Corrects C4:`, and `C4` is unchanged
 
+#### Scenario: Facilitator corrects a workshop note
+- **WHEN** the facilitator later says that capture row `W2` was copied wrongly from the board
+- **THEN** a new workshop capture row starts with `Corrects W2:`, and `W2` is unchanged
+
 #### Scenario: Personal data found later
-- **WHEN** `artifact-mining` finds a phone number in row `C6` of an interview file
+- **WHEN** `artifact-mining` finds a phone number in row `C6` of an interview file and no candidate quotes it
 - **THEN** it replaces the number by `[phone]` in row `C6` and changes nothing else in the file
+
+### Requirement: A quoted row is masked together with its quotes
+When a row of `requirements/candidates.csv` already quotes personal data in an evidence row, only `artifact-mining` SHALL mask that evidence row, and in the same step it MUST put the same mask token in place of the same data in the register row's `Quote`.
+
+#### Scenario: Personal data found in a row already mined
+- **WHEN** `artifact-mining` finds a phone number in row `C6` and `CAN-040` quotes the part of `C6` that holds it
+- **THEN** row `C6` and the `Quote` of `CAN-040` both hold `[phone]` in place of the number, nothing else in either changes, and `check_candidates.py` reports no quote error for `CAN-040`
 
 ### Requirement: Evidence files carry no candidate back-links
 The interview summary, the workshop capture table and the observation synthesis SHALL NOT have a `Candidate` column, and the `Affects` cell of the interview open questions names summary rows only. No skill writes into an evidence file the ID of a candidate extracted from that file. Phase A MAY still name candidates that already exist, so the session confirms them. A `Candidate` column in a file written before this rule MUST be left as it is and MUST NOT be filled.

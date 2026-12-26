@@ -114,6 +114,7 @@ Optional sections, after `Hand-offs`: `## Non-interactive mode`, `## Pitfalls`, 
 - **Detect before correcting.** Validation skills list findings first and change requirements only in a separate, confirmed step.
 - **Value-oriented depth.** Ask for the detail the next decision needs, not more. Say so when you stop early.
 - **Record the source.** Every requirement, term or decision you write carries a source: a source ID (`S-03`), an interview (`I-02`), a person/role and date, or a `file:line`.
+- **Mask personal data in evidence.** Evidence rows under `requirements/elicitation/` (record, capture, summary, debrief and synthesis rows, and diagram labels) hold no personal data: replace a customer's or member's name, phone number, email, card or ID number with a mask token, and keep a record only when consent is exactly `record agreed`. The rules and the token list are in `skills/_primitives/re-templates/references/evidence-files.md`.
 - **Show, then write.** For anything longer than a few rows, show the proposed rows or diff and get confirmation before writing to the shared files in interactive mode. In non-interactive mode, write and list what was written.
 
 ### 4.2 Portability rules (Claude Code, Codex, Copilot, Cursor)

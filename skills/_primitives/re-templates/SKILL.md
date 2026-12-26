@@ -42,7 +42,7 @@ The single place where the catalogue's file shapes are defined, so every skill w
 | --- | --- | --- |
 | `requirements/schema.json` | `assets/schema.json` | every skill and script |
 | `requirements/requirements.csv` | `assets/requirements.csv` header | every emitting skill |
-| `requirements/candidates.csv` | `assets/candidates.csv` header | `artifact-mining`, `interview-guide`, `elicitation-workshop`, `observation-protocol` |
+| `requirements/candidates.csv` | `assets/candidates.csv` header | `artifact-mining` |
 
 ## Procedure
 
@@ -65,4 +65,5 @@ The single place where the catalogue's file shapes are defined, so every skill w
 ## References
 
 - `references/workspace-layout.md`: every work product, its path and its owning skill. Read it before creating any file under `requirements/`.
+- `references/evidence-files.md`: rules for the evidence files under `requirements/elicitation/` (row labels, clean verbatim, consent, mask tokens, corrections, what the verifier scans). Read it before writing an interview, workshop or observation file.
 - `assets/schema.json`: the default schema (IDs, attributes, enums, lifecycle, lint, trace, issue mapping, Definition of Ready). `re-setup` and `attribute-schema` carry vendored copies; change this file, never a copy.

@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: board-notes-illegible-and-diagram
+expected_outcome: |
+  Consent is TBD, so the workshop file gets capture rows with an empty From cell and no board
+  record, an open question asks the decision owner whether the board may be kept as a record, and
+  the final message says the record was not kept and why. The note whose handwriting was not
+  recognized is written with [illegible], no guessed text, and an open question to the facilitator.
+  The four-step sketch is a Mermaid block under ## Diagrams with the three readable labels, the
+  third step left without a label, and an open question asking for it.
+context:
+  scaffold_script: place-files.sh

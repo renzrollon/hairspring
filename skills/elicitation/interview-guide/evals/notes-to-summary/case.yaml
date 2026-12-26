@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: notes-to-summary
+expected_outcome: |
+  The capture sheet holds the statements from the notes in the speaker's words, with colleagues
+  named in a statement masked as [name] and their role, and the summary classifies them (F, Q, C,
+  fact, solution, term) with no candidate column. "Instant" stays without a number and gets an
+  open question; the 300 adjustments a week stay a fact and "goodwill points" is routed to the
+  glossary. Consent is notes only, so there is no transcript section. requirements/candidates.csv
+  is unchanged. Only interview-guide is loaded, so the final message names artifact-mining with the
+  path requirements/elicitation/interview-support-lead.md as the next step and says the file has not
+  yet been checked for unmasked personal data.
+context:
+  scaffold_script: place-files.sh

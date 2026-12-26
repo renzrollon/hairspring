@@ -8,6 +8,7 @@
 | Date, duration, format | 2026-11-12, 90 min, remote |
 | Facilitator / timekeeper / note-taker | Wei Jie Chua (SH-08) / TBD / TBD |
 | Board or room | Shared online board, one frame per technique |
+| Consent | record agreed |
 | Status | captured |
 
 Out of scope: earning rules, expiry periods, online orders.
@@ -79,36 +80,64 @@ Missing roles: security architect (SH-05) or a fraud analyst, because sharing an
 
 - Say: "Parked items get an owner now, or they are lost."
 
+## Board record
+
+| # | Note (as written) | Cluster | Votes |
+| --- | --- | --- | --- |
+| N1 | voucher only works in the store where it was issued | Where it works | 2 |
+| N2 | make people print the voucher at a kiosk first | At the till | 3 |
+| N3 | hide how many points you still need | Progress | 1 |
+| N4 | cashier has to type a 16-digit code | At the till | 0 |
+| N5 | pay part of the bill with points right at checkout, no voucher | At the till | 5 |
+| N6 | donate points to a charity | Giving | 2 |
+| N7 | birthday bonus surprise | Earning | 3 |
+| N8 | share points with my family | Family | 6 |
+| N9 | family pool: partner and kids add to one balance | Family | 0 |
+| N10 | vouchers in steps of 100 points instead of 500 | Flexibility | 1 |
+| N11 | pay with points for online orders | Online | 1 |
+| N12 | tell me before my voucher expires | Progress | 2 |
+| N13 | points never expire!! | Progress | 3 |
+| N14 | put the voucher in Apple Wallet | At the till | 1 |
+| N15 | free unicorn rides lol | - | 0 |
+
+## Diagrams
+
+None drawn.
+
 ## Capture
 
-| # | Idea (participants' words) | Technique / round | Cluster | Votes | Kano | Type | Candidate |
+| # | Idea (participants' words) | From | Technique / round | Cluster | Votes | Kano | Type |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| W1 | voucher only works in the store where it was issued | paradox | Where it works | 2 | dissatisfier | F | CAN-015 |
-| W2 | make people print the voucher at a kiosk first | paradox | At the till | 3 | dissatisfier | F | CAN-016 |
-| W3 | hide how many points you still need | paradox | Progress | 1 | satisfier | F | CAN-017 |
-| W4 | cashier has to type a 16-digit code | paradox | At the till | 0 | TBD | F | CAN-018 |
-| W5 | pay part of the bill with points right at checkout, no voucher | 6-3-5 sheet 1 round 1 | At the till | 5 | delighter | F | CAN-019 |
-| W6 | donate points to a charity | 6-3-5 sheet 2 round 1 | Giving | 2 | delighter | F | CAN-020 |
-| W7 | share points with my family | 6-3-5 sheet 3 round 2 | Family | 6 | delighter | F | CAN-021 |
-| W8 | vouchers in steps of 100 points instead of 500 | 6-3-5 sheet 4 round 2 | Flexibility | 1 | satisfier | F | CAN-022 |
-| W9 | tell me before my voucher expires | 6-3-5 sheet 6 round 2 | Progress | 2 | satisfier | F | CAN-023 |
-| W10 | put the voucher in Apple Wallet | 6-3-5 sheet 1 round 6 | At the till | 1 | satisfier | F | CAN-024 |
+| W1 | voucher only works in the store where it was issued | N1 | paradox | Where it works | 2 | dissatisfier | F |
+| W2 | make people print the voucher at a kiosk first | N2 | paradox | At the till | 3 | dissatisfier | F |
+| W3 | hide how many points you still need | N3 | paradox | Progress | 1 | satisfier | F |
+| W4 | cashier has to type a 16-digit code | N4 | paradox | At the till | 0 | TBD | F |
+| W5 | pay part of the bill with points right at checkout, no voucher | N5 | 6-3-5 sheet 1 round 1 | At the till | 5 | delighter | F |
+| W6 | donate points to a charity | N6 | 6-3-5 sheet 2 round 1 | Giving | 2 | delighter | F |
+| W7 | share points with my family | N8, N9 | 6-3-5 sheet 3 round 2 | Family | 6 | delighter | F |
+| W8 | vouchers in steps of 100 points instead of 500 | N10 | 6-3-5 sheet 4 round 2 | Flexibility | 1 | satisfier | F |
+| W9 | tell me before my voucher expires | N12 | 6-3-5 sheet 6 round 2 | Progress | 2 | satisfier | F |
+| W10 | put the voucher in Apple Wallet | N14 | 6-3-5 sheet 1 round 6 | At the till | 1 | satisfier | F |
 
-Merged duplicates: "family pool: partner and kids add to one balance" (sheet 5 round 4, 0 votes) merged into W7. Discarded as noise: 1.
+Merged duplicates: "family pool: partner and kids add to one balance" (N9, sheet 5 round 4, 0 votes) merged into W7. Discarded as noise: 1.
 
 ## Parking lot
 
 | # | Item | Why parked | Owner | Next step |
 | --- | --- | --- | --- | --- |
-| P1 | birthday bonus surprise (3 votes) | Earning, out of objective | Mei Tan (SH-01) | Keep for an earning session |
-| P2 | pay with points for online orders (1 vote) | No online shop inside the system context | Mei Tan (SH-01) | `system-context`: boundary question |
-| P3 | points never expire!! (3 votes) | Contradicts R-063 (expiry 12 months after posting); expiry is already disputed between Finance and Marketing | Mei Tan (SH-01) | `conflict-detector` |
+| P1 | birthday bonus surprise (N7, 3 votes) | Earning, out of objective | Mei Tan (SH-01) | Keep for an earning session |
+| P2 | pay with points for online orders (N11, 1 vote) | No online shop inside the system context | Mei Tan (SH-01) | `system-context`: boundary question |
+| P3 | points never expire!! (N13, 3 votes) | Contradicts R-063 (expiry 12 months after posting); expiry is already disputed between Finance and Marketing | Mei Tan (SH-01) | `conflict-detector` |
+
+## Open questions
+
+None.
 
 ## Next steps
 
 | Step | Owner | By |
 | --- | --- | --- |
-| Shortlist CAN-015 to CAN-024 | Mei Tan (SH-01) | TBD |
-| Review sharing (CAN-021) and donation (CAN-020) for fraud paths | Lena Koh (SH-05) | TBD |
-| Review partial payment with points (CAN-019) for liability accounting | Grace Lim (SH-03) | TBD |
-| Decide D-02 (voucher printing) in the light of CAN-016 | Mei Tan (SH-01) | TBD |
+| Shortlist the candidates mined from W1 to W10 | Mei Tan (SH-01) | TBD |
+| Review sharing (W7) and donation (W6) for fraud paths | Lena Koh (SH-05) | TBD |
+| Review partial payment with points (W5) for liability accounting | Grace Lim (SH-03) | TBD |
+| Decide D-02 (voucher printing) in the light of W2 | Mei Tan (SH-01) | TBD |

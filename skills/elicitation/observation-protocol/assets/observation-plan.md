@@ -48,9 +48,9 @@ Same day, {duration or TBD}, with each observed person.
 
 ## Synthesis
 
-| Need | Episodes | Evidence | Kano | Candidate |
-| --- | --- | --- | --- | --- |
-| {need the workaround compensates for, in domain words} | {O-rows} | {observed and reported frequency} | {dissatisfier \| TBD} | {CAN-nnn} |
+| Need | Episodes | Evidence | Kano |
+| --- | --- | --- | --- |
+| {need the workaround compensates for, in domain words} | {O-rows} | {observed and reported frequency} | {dissatisfier \| TBD} |
 
 Limits of this sample: {one site, one time window, observer effect noted}
 

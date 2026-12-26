@@ -11,7 +11,7 @@ Defaults below come from `re-templates/assets/schema.json`. A repo's `requiremen
 | `source` | `S-` | 2 | `S-04` | `source-inventory` | `sources.csv` |
 | `stakeholder` | `SH-` | 2 | `SH-07` | `stakeholder-map` | `stakeholders.md` |
 | `interview` | `I-` | 2 | `I-03` | `interview-guide` (`clarifying-questions` answers cite the person and date instead) | `elicitation/interview-*.md` |
-| `candidate` | `CAN-` | 3 | `CAN-041` | `artifact-mining`, capture templates | `candidates.csv` |
+| `candidate` | `CAN-` | 3 | `CAN-041` | `artifact-mining` (the only producer) | `candidates.csv` |
 | `conflict` | `CF-` | 2 | `CF-02` | `conflict-detector` | `conflicts.md` |
 | `decision` | `RDR-` | 3 | `RDR-007` | `conflict-to-decision` | `decisions/` |
 | `open-decision` | `D-` | 2 | `D-01` | `system-context`, any skill that finds an open boundary or scope question | `context.md`, then an RDR |

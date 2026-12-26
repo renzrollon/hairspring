@@ -38,7 +38,7 @@ For every row with a non-empty Quote, `check_candidates.py` SHALL check the Loca
 - **THEN** no anchor or quote error is reported for that row
 
 ### Requirement: artifact-mining checker output and exit codes
-`check_candidates.py` SHALL accept `--format text|json` (default `text`). In text mode, it MUST print each finding as `<file>:<line>: <severity> [<rule>] <id>: <message>`, then one line per evidence file checked, `evidence <path>: <c> capture rows, <l> labeled rows checked`, then a summary line with the error count and the count of other findings. `<file>` and `<line>` name the register for a register finding and the evidence file for an evidence finding, and `<id>` is the candidate ID or the row label. In JSON mode, it MUST print an object with `file`, `errors`, a `findings` list, where each finding has `severity`, `rule`, `file`, `line`, `id` and `message`, and an `evidence` list, where each entry has `file`, `capture_rows` and `labeled_rows`. It MUST exit 0 when there are no error-severity findings, even if warnings or info findings were printed. It MUST exit 1 when at least one error exists. It MUST exit 2 when `--window` is negative, the register file does not exist, an `--evidence` path does not exist or lies outside `--root`, the file is empty, or the schema JSON or the CSV cannot be parsed or decoded.
+`check_candidates.py` SHALL accept `--format text|json` (default `text`). In text mode, it MUST print each finding as `<file>:<line>: <severity> [<rule>] <id>: <message>`, then one line per evidence file checked, `evidence <path>: <c> capture rows, <l> labeled rows checked`, then a summary line with the error count and the count of other findings. `<file>` and `<line>` name the register for a register finding and the evidence file for an evidence finding, and `<id>` is the candidate ID or the row label. A finding about a whole evidence file (`unmined-evidence-file`, `no-capture-rows`) has line 1 and an empty `<id>`, as the register's `header` findings do. In JSON mode, it MUST print an object with `file`, `errors`, a `findings` list, where each finding has `severity`, `rule`, `file`, `line`, `id` and `message`, and an `evidence` list, where each entry has `file`, `capture_rows` and `labeled_rows`. It MUST exit 0 when there are no error-severity findings, even if warnings or info findings were printed. It MUST exit 1 when at least one error exists. It MUST exit 2 when `--window` is negative, the register file does not exist, an `--evidence` path does not exist or lies outside `--root`, the file is empty, or the schema JSON or the CSV cannot be parsed or decoded.
 
 #### Scenario: Missing register
 - **WHEN** the script runs in a folder that has no `requirements/candidates.csv` and no file argument is given
@@ -93,7 +93,7 @@ With `--evidence PATH`, `check_candidates.py` SHALL report an `uncited-capture-r
 - **THEN** the interview and workshop files are checked, and `notes.md` is not
 
 ### Requirement: artifact-mining evidence files never mined or empty are reported
-A file with capture rows of which none is cited SHALL get one `unmined-evidence-file` info finding in place of its `uncited-capture-row` findings. A file with no capture row MUST get a `no-capture-rows` info finding.
+A file with capture rows of which none is cited SHALL get one `unmined-evidence-file` info finding in place of its `uncited-capture-row` findings. A file with no capture row MUST get a `no-capture-rows` info finding. A labeled row whose cells after the label are all empty or placeholders (trimmed text that starts with `{` and ends with `}`) is a template row: it MUST NOT count as a capture row or a labeled row, and the personal-data scan MUST skip it.
 
 #### Scenario: File never mined
 - **WHEN** a workshop file has capture rows `W1` to `W6` and no register row cites that file
@@ -102,6 +102,10 @@ A file with capture rows of which none is cited SHALL get one `unmined-evidence-
 #### Scenario: Planned session
 - **WHEN** an interview file has an empty capture sheet
 - **THEN** one `no-capture-rows` info finding is reported for the file
+
+#### Scenario: Planned session that keeps the template row
+- **WHEN** an interview file's capture sheet holds only the template's row `C1`, whose other cells are `{...}` placeholders
+- **THEN** one `no-capture-rows` info finding is reported for the file, and no `unmined-evidence-file` finding
 
 ### Requirement: artifact-mining evidence files are scanned for unmasked personal data
 With `--evidence`, the script SHALL scan every labeled table row of each evidence file and report an `unmasked-personal-data` warning that names the row label, the column header of the cell and the kind found: `email` for an email address, `digits` for a run of eight or more digits with single spaces or hyphens allowed between them, or `nric` for a letter S, T, F, G or M, seven digits and a letter. The finding MUST NOT print the matched text.
@@ -126,7 +130,7 @@ The scan SHALL NOT read header tables, unlabeled tables, prose lines or Mermaid 
 - **THEN** no `unmasked-personal-data` finding is reported for it
 
 ### Requirement: artifact-mining personal-data scan skips dates, ranges and grouped numbers
-Before matching `digits`, the script SHALL remove ISO dates, year ranges such as `2024-2025`, 24-hour clock ranges such as `0800-2200`, and numbers grouped in thousands by single spaces such as `10 000 000`.
+Before matching `digits`, the script SHALL remove ISO dates with a year from 1900 to 2099, year ranges such as `2024-2025` (two such years and a hyphen), 24-hour clock ranges such as `0800-2200` (two `HHMM` times up to `2359` and a hyphen), and numbers grouped in thousands by single spaces such as `10 000 000`. A shape counts only where no digit touches it, and a grouped number only where no space and digit come right before or after it.
 
 #### Scenario: ISO date
 - **WHEN** a labeled row holds the date `2026-11-04` and no other digits
@@ -139,3 +143,10 @@ Before matching `digits`, the script SHALL remove ISO dates, year ranges such as
 #### Scenario: Grouped thousands
 - **WHEN** a labeled row holds "about 10 000 000 points outstanding"
 - **THEN** no `unmasked-personal-data` finding is reported for it
+
+### Requirement: artifact-mining personal-data scan still reports digit runs shaped like a range
+A run of eight or more digits that is not one of the removed shapes SHALL be reported as `digits`, even when it has the shape of a year range or a clock range.
+
+#### Scenario: Phone number with the shape of a range
+- **WHEN** a labeled row holds "call back on 9123-4567"
+- **THEN** an `unmasked-personal-data` warning with kind `digits` is reported for it

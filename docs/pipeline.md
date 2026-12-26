@@ -128,11 +128,10 @@ flowchart LR
   domain_model --> requirements_review
   domain_model --> spec_assembler
   domain_model --> state_model
+  elicitation_workshop --> artifact_mining
   elicitation_workshop --> conflict_detector
   elicitation_workshop --> glossary
   elicitation_workshop --> prioritization
-  elicitation_workshop --> requirement_classifier
-  elicitation_workshop --> requirement_phrasing
   elicitation_workshop --> user_story_refiner
   glossary --> artifact_mining
   glossary --> clarifying_questions
@@ -149,6 +148,7 @@ flowchart LR
   glossary --> system_context
   glossary --> use_case_spec
   glossary --> user_story_refiner
+  interview_guide --> artifact_mining
   interview_guide --> conflict_detector
   interview_guide --> constraints_register
   interview_guide --> elicitation_workshop
@@ -156,18 +156,15 @@ flowchart LR
   interview_guide --> observation_protocol
   interview_guide --> quality_requirements
   interview_guide --> questionnaire_builder
-  interview_guide --> requirement_classifier
-  interview_guide --> requirement_phrasing
   interview_guide --> source_inventory
   issue_sync --> baseline
   issue_sync --> change_impact
   issue_sync --> traceability_matrix
+  observation_protocol --> artifact_mining
   observation_protocol --> glossary
   observation_protocol --> prioritization
   observation_protocol --> process_flow
   observation_protocol --> questionnaire_builder
-  observation_protocol --> requirement_classifier
-  observation_protocol --> requirement_phrasing
   prioritization --> baseline
   prioritization --> conflict_detector
   prioritization --> conflict_to_decision
@@ -335,4 +332,4 @@ flowchart LR
 
 Rounded nodes are user-invoked skills; square nodes are model-invoked skills and primitives.
 
-38 skills, 269 hand-offs.
+38 skills, 266 hand-offs.

@@ -6,7 +6,7 @@
 | Interviewee | {name (SH-nn), role} |
 | Interviewer / note-taker | {name} / {name} |
 | Date, duration, format | {YYYY-MM-DD}, {n} min, {in person \| call \| video} |
-| Consent | {notes only \| audio recording agreed \| TBD: ask in block 1} |
+| Consent | {notes only \| record agreed \| TBD: ask in block 1} |
 | Status | planned \| held \| summarized |
 
 ## Goals
@@ -78,23 +78,31 @@ Read back the summary rows marked for confirmation; correct the capture sheet li
 3. Which documents or reports should I read?
 4. May I come back with follow-up questions?
 
+## Transcript
+
+Only when Consent is exactly `record agreed`; otherwise delete this section. One row per speaker turn, clean verbatim, personal data masked.
+
+| # | Speaker | Said |
+| --- | --- | --- |
+| T1 | {role, never a name} | {the turn without fillers and false starts} |
+
 ## Capture sheet
 
-| # | Block | Statement (speaker's words) | Kind | Follow-up |
-| --- | --- | --- | --- | --- |
-| C1 | {block: 1 to 7, or 3b} | {what was said} | {need \| rule \| quality \| constraint \| fact \| solution \| problem \| term} | {question to ask later, or empty} |
+| # | Block | Statement (speaker's words) | Kind | From | Follow-up |
+| --- | --- | --- | --- | --- | --- |
+| C1 | {block: 1 to 7, or 3b} | {what was said, personal data masked} | {need \| rule \| quality \| constraint \| fact \| solution \| problem \| term} | {T-rows, or empty without a transcript} | {question to ask later, or empty} |
 
 ## Summary
 
-| Ref | Statement | Kind guess | From | Confirmed | Open question | Candidate |
-| --- | --- | --- | --- | --- | --- | --- |
-| S1 | {statement in glossary terms} | {F \| Q \| C \| fact \| solution \| term} | {C-rows} | {yes \| no} | {question, or empty} | {CAN-nnn; R-nnn (existing) when it confirms a register row; empty for facts and terms} |
+| Ref | Statement | Kind guess | From | Confirmed | Open question |
+| --- | --- | --- | --- | --- | --- |
+| S1 | {statement in glossary terms} | {F \| Q \| C \| fact \| solution \| term} | {C-rows} | {yes \| no} | {question, or empty} |
 
 ## Open questions
 
 | # | Question | Owner | Affects |
 | --- | --- | --- | --- |
-| OQ1 | {question} | {name (SH-nn) or role} | {S-rows, CAN-IDs} |
+| OQ1 | {question} | {name (SH-nn) or role} | {S-rows} |
 
 ## Follow-ups
 

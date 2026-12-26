@@ -11,7 +11,7 @@ requirements/
   context.md                   system-context       Context diagram, context table, grey zones, open decisions D-nn
   stakeholders.md              stakeholder-map      Stakeholder table SH-nn, power/interest quadrant, gap check
   sources.csv                  source-inventory     Source register S-nn (stakeholders, documents, systems) with elicitation technique
-  candidates.csv               artifact-mining      Candidate requirements CAN-nnn with source quotes; also written by interview/workshop/observation capture
+  candidates.csv               artifact-mining      Candidate requirements CAN-nnn with source quotes; mined from code, documents and evidence files
   classification.md            requirement-classifier  Classified statements (F/Q/C, non-requirements, solutions in disguise, Kano guess)
   quality-requirements.md      quality-requirements ISO 25010 walkthrough; quality requirements with metric, target, condition, method (rows also in requirements.csv, Type=Q)
   constraints.csv              constraints-register Constraint details keyed by R-ID (rows also in requirements.csv, Type=C)
@@ -23,10 +23,10 @@ requirements/
     state-<entity>.md          state-model          Mermaid stateDiagram-v2 + completeness check
   elicitation/
     questions-<topic>.md       clarifying-questions Question batches, answers with person and date, assumptions
-    interview-<role>.md        interview-guide      Guide, capture sheet, summary
-    workshop-<slug>.md         elicitation-workshop Plan, agenda, capture template
+    interview-<role>.md        interview-guide      Guide; evidence: transcript (record agreed only), capture sheet, summary
+    workshop-<slug>.md         elicitation-workshop Plan, agenda; evidence: board record (record agreed only), capture, diagrams
     questionnaire-<slug>/      questionnaire-builder questionnaire.md, form-import.csv, analysis.csv/xlsx
-    observation-<slug>.md      observation-protocol Plan, capture template, debrief
+    observation-<slug>.md      observation-protocol Plan; evidence: capture, debrief, synthesis of needs
     prototype-<slug>.md        prototype-brief      Hypotheses, fidelity, measures, results
   conflicts.md                 conflict-detector    Conflict register CF-nn with type and recommended technique
   decisions/RDR-nnn-<slug>.md  conflict-to-decision Requirements Decision Records (ADR-compatible)
@@ -81,6 +81,6 @@ CSV registers have a fixed header. The owning skill's `assets/` holds the templa
 | --- | --- |
 | `schema.json` | `re-setup`, `attribute-schema`, every script (`DEFAULT_SCHEMA`) |
 | `requirements.csv` | every skill that emits requirements |
-| `candidates.csv` | `artifact-mining`, `interview-guide`, `elicitation-workshop`, `observation-protocol` (each keeps an identical copy; a test enforces it) |
+| `candidates.csv` | `artifact-mining`, `re-templates` (the only two copies of the header; a test enforces they are equal) |
 
 Skill-specific templates live in each skill's own `assets/` folder.
