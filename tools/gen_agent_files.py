@@ -56,7 +56,7 @@ CODEX: dict = {
     "prioritization": ("Prioritize a backlog with agreed weights", "Use $prioritization to rank these backlog items."),
     "attribute-schema": ("Define attributes and audience views", "Use $attribute-schema to add a views section for QA and architects."),
     "baseline": ("Cut and compare requirement baselines", "Use $baseline to cut a baseline and write release notes since the last one."),
-    "to-openspec": ("Hand requirements to OpenSpec/spec-kit", "Use $to-openspec to turn the agreed requirements into an OpenSpec change."),
+    "to-openspec": ("Hand requirements to OpenSpec/spec-kit/Interlock", "Use $to-openspec to turn the agreed requirements into an OpenSpec change."),
     "issue-sync": ("Sync requirements with your tracker", "Use $issue-sync to plan a sync of our requirements to GitHub Issues."),
     "reqif-bridge": ("Exchange requirements via ReqIF", "Use $reqif-bridge to export our requirements as ReqIF for the vendor."),
     "re-interview": ("Ask questions one at a time, recorded", "Use $re-interview to ask the open questions and record the answers."),

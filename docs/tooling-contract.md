@@ -151,11 +151,11 @@ Minimal ReqIF 1.2 with one `SPEC-OBJECT-TYPE` and `ATTRIBUTE-DEFINITION-STRING` 
 ### `re-lint openspec` (vendored as `to_openspec.py`)
 
 ```text
-re-lint openspec CHANGE_NAME [--ids R-001 R-002 ... | --status agreed ...] [--target openspec|spec-kit] [--out DIR]
+re-lint openspec CHANGE_NAME [--ids R-001 R-002 ... | --status agreed ...] [--target openspec|spec-kit|interlock-brief] [--out DIR]
                  [--capability NAME] [--allow-tbd] [--allow-draft] [--skip-blocked] [--force] [--date YYYY-MM-DD] [--title TEXT]
 ```
 
-OpenSpec: writes `openspec/changes/<change>/proposal.md`, `tasks.md`, and `specs/<capability>/spec.md` with `### Requirement:` blocks, `SHALL` text and `#### Scenario:` blocks (WHEN/THEN) taken from acceptance criteria. spec-kit: writes `specs/<change>/spec.md`. Every requirement keeps its ID as an anchor (`<!-- R-012 -->` and in the heading).
+OpenSpec: writes `openspec/changes/<change>/proposal.md`, `tasks.md`, and `specs/<capability>/spec.md` with `### Requirement:` blocks, `SHALL` text and `#### Scenario:` blocks (WHEN/THEN) taken from acceptance criteria. spec-kit: writes `specs/<change>/spec.md`. interlock-brief: writes one explore brief, `.claude/handoff/explore-<change>-<stamp>.md` (stamp `<YYYYMMDD>-000000` with `--date`, else local date and time), and nothing under `openspec/` or `specs/`; it holds the OpenSpec requirement blocks fenced per capability, a copy rule, quality and constraint rows, traceability, assumptions, clarifications and risks; pass it to `/interlock:spec --brief <path> <change>`. `--out DIR` is the folder holding `openspec/`, `specs/` or `.claude/handoff/`, and `--title` is the spec-kit feature title or brief topic. Every requirement keeps its ID as an anchor (`<!-- R-012 -->` and in the heading).
 
 ### `re-lint issues` (vendored as `issue_sync.py`)
 
@@ -180,7 +180,7 @@ Where this contract and `re-lint <command> --help` differ, the help text wins; f
 | `views` | View keys: `title`, `description`, `filter`, `columns`, `group_by`, `sort_by`. Filter values: a list, `{"not": [...]}`, `"empty"` (also matches `TBD`), `{"contains": "..."}`, `{"has": true}`. A column may be `A\|B` (first non-empty). |
 | `baseline` | `text_sha256` hashes whitespace-normalized text; `git_commit` is `null` outside git. |
 | `reqif import` | Values outside the schema enums are held back unless `--allow-invalid`. A Text change on an agreed/implemented/verified requirement bumps `Version` and sets `proposed` unless `--cr CR-nnn`. Files with `<!DOCTYPE` are refused. Rows are never deleted. Exit 1 when differences exist. |
-| `openspec` | TBD, draft/proposed and scenario-less rows block the run (exit 1, nothing written) unless `--allow-tbd` / `--allow-draft`, or `--skip-blocked` leaves them out. Capability: `--capability`, else a `cap:<name>` tag, else the change name without its leading verb. An existing change folder needs `--force`. |
+| `openspec` | TBD, draft/proposed and scenario-less rows block the run (exit 1, nothing written) unless `--allow-tbd` / `--allow-draft`, or `--skip-blocked` leaves them out. Capability: `--capability`, else a `cap:<name>` tag, else the change name without its leading verb. An existing change folder, spec or brief file needs `--force`. `interlock-brief` also warns, without blocking, on `wide-change` (more than 8 capabilities), `change-exists`, `dropped-scenario`, `no-scenario` and `unreadable-file`; a brief that cannot be written, and a selected row whose ID a custom `ids.requirement.pattern` matches only in part, are usage errors (exit 2). |
 | `issues pull` | Writes only direct lifecycle transitions; never sets `agreed`, and sets `verified` only with trace or `Links` evidence; everything else is reported as needing a human. GitHub `closed` with reason `not planned` maps to `rejected`. `push` never pushes withdrawn rows, never creates duplicates, and records tracker references (`jira:LOY-81`) in `Links`. |
 
 ## GitHub Action (`action.yml` at the repo root)

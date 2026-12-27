@@ -27,7 +27,7 @@ COMMANDS = {
     "views": ("views", "Generate selective, projective and aggregating views."),
     "prioritize": ("prioritize", "Compute a weighted prioritization matrix."),
     "reqif": ("reqif_io", "Export to and import from ReqIF."),
-    "openspec": ("openspec", "Scaffold an OpenSpec change or spec-kit spec."),
+    "openspec": ("openspec", "Scaffold an OpenSpec change, spec-kit spec or Interlock brief."),
     "issues": ("issues", "Plan, push and pull requirement issues (GitHub, Jira, Azure DevOps)."),
 }
 

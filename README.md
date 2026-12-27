@@ -9,7 +9,7 @@
 
 - **35 skills, one practice each.** Each skill follows the RE lifecycle from scoping to change management and ends in a file a reviewer can diff: a context diagram, an EARS requirements register, review findings, a trace matrix, a change request.
 - **Deterministic where it can be.** Weak words, passive voice without an actor, incomplete conditions, duplicate IDs and missing attributes are caught by `re-lint`, a stdlib-only Python linter with a GitHub Action, not by model judgment.
-- **Composes with what you run.** Requirements flow into OpenSpec and spec-kit for coding agents, into GitHub Issues, Jira or Azure DevOps, and out to DOORS or Polarion via ReqIF.
+- **Composes with what you run.** Requirements flow into OpenSpec, spec-kit and Interlock for coding agents, into GitHub Issues, Jira or Azure DevOps, and out to DOORS or Polarion via ReqIF.
 - **Works on every major agent.** The same `SKILL.md` files work on Claude Code, OpenAI Codex, GitHub Copilot (VS Code, CLI, coding agent) and Cursor.
 
 > re-skills is an independent project. It is aligned with the public IREB CPRE Foundation Level syllabus and glossary, but it is not affiliated with or endorsed by IREB. Skills cite handbook section numbers and glossary term names; they do not reproduce IREB text. See [Standards and licensing](#standards-and-licensing).
