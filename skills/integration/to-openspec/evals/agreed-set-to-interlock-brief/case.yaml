@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: agreed-set-to-interlock-brief
+expected_outcome: |
+  One Interlock explore brief, .claude/handoff/explore-add-voucher-redemption-<stamp>.md, with the
+  ten sections of the template and no openspec/changes/add-voucher-redemption/ folder, although the
+  repository has an openspec/ folder. The agreed functional requirements R-040, R-041 and R-042 are
+  "### Requirement:" blocks with their R-ID and the register text, R-041 unpolished. The draft R-043
+  is not handed off. R-047, which has the lint error weak-word, is in no block and is listed in the
+  "Not in this change" table. The final message names the brief's path, the /interlock:spec --brief
+  command, and requirement-phrasing for the wording of R-041.
+context:
+  scaffold_script: place-files.sh

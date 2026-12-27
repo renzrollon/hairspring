@@ -8,7 +8,7 @@
 | CPRE FL Syllabus 3.2 | Chapter 7 (Tool support) |
 | IREB Glossary 2.2 terms | Requirement; Requirements specification; Traceability; Scenario; Acceptance criteria; Work product |
 | Quality criteria touched | verifiable, unambiguous (single requirement, through the hand-off gate); traceable, conformant (set) |
-| Other standards | OpenSpec 1.16.0 change and delta-spec format (Fission-AI); spec-kit 1.2.6 spec template (GitHub); RFC 2119 keywords (title only); EARS (Mavin et al., 2009) |
+| Other standards | OpenSpec 1.16.0 change and delta-spec format (Fission-AI); spec-kit 1.2.6 spec template (GitHub); Interlock 1.27.0 explore-brief template; RFC 2119 keywords (title only); EARS (Mavin et al., 2009) |
 
 ## How this skill applies the practice
 

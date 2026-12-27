@@ -1,7 +1,7 @@
 # openspec-handoff Specification
 
 ## Purpose
-`re-lint openspec CHANGE_NAME` (vendored unchanged as `skills/integration/to-openspec/scripts/to_openspec.py`) hands agreed requirements from the requirement register to coding agents. It writes either an OpenSpec change folder or a spec-kit `spec.md`, and keeps every requirement ID as a trace anchor. A gate refuses the whole hand-off when a selected row is not ready, unless the user passes an explicit override or leaves blocked rows out.
+`re-lint openspec CHANGE_NAME` (vendored unchanged as `skills/integration/to-openspec/scripts/to_openspec.py`) hands agreed requirements from the requirement register to coding agents. It writes either an OpenSpec change folder, a spec-kit `spec.md` or an Interlock explore brief, and keeps every requirement ID as a trace anchor. A gate refuses the whole hand-off when a selected row is not ready, unless the user passes an explicit override or leaves blocked rows out.
 
 ## Requirements
 ### Requirement: Argument validation and usage errors

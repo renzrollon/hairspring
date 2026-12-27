@@ -79,7 +79,7 @@ Entities and relationships: a **requirement** row (`requirements.csv`) cites **s
 | Views | `re_lint/views.py` | `views`: selective/projective/aggregating | built-in po/architect/qa + schema views |
 | Prioritization | `re_lint/prioritize.py` | `prioritize`: Wiegers or WSJF, tie bands | relative scores, 3-decimal ranks |
 | ReqIF bridge | `re_lint/reqif_io.py` | `reqif export|import` | minimal ReqIF 1.2, DOCTYPE refusal, guarded apply |
-| OpenSpec bridge | `re_lint/openspec.py` | `openspec`: OpenSpec change / spec-kit spec | gate (TBD/draft/no-scenario), ID anchors |
+| OpenSpec bridge | `re_lint/openspec.py` | `openspec`: OpenSpec change / spec-kit spec / Interlock explore brief | gate (TBD/draft/no-scenario), ID anchors |
 | Issue sync | `re_lint/issues.py` | `issues plan|push|pull` (GitHub/Jira/ADO) | dry-run default, managed body block, lifecycle guard |
 | Vendoring | `tools/vendor_scripts.py` | Copy modules into skills, generate rules.md, detect drift | VENDORED header, --check/--strict |
 | Catalogue validation | `tools/validate_catalogue.py` | Enforce authoring guide; generate catalogue.md/pipeline.md | mini YAML parser, findings, --check-docs |
@@ -128,5 +128,5 @@ Entities and relationships: a **requirement** row (`requirements.csv`) cites **s
 - **Contract drift:** `docs/tooling-contract.md` is hand-maintained alongside `--help`; only convention keeps them aligned.
 - **External tracker paths** (`issues push|pull --apply` against Jira/ADO/GitHub) are tested offline only; live behavior depends on remote APIs.
 - **Skill content** (SKILL.md procedures) is validated structurally and by billed model evals, not by unit tests; behavioral correctness of skills is outside the deterministic gates.
-- **Spec-kit target** of `re-lint openspec` is a second output shape sharing one gate; less exercised than the OpenSpec target.
+- **Spec-kit and Interlock brief targets** of `re-lint openspec` are further output shapes sharing one gate; less exercised than the OpenSpec target.
 - **Large modules:** `lint.py` (1364 lines), `tracing.py` (1304), `issues.py` (1190), `validate_catalogue.py` (1144) are hubs where changes have wide blast radius.

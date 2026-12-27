@@ -7,7 +7,7 @@ What `re-skills` is, and what it will not become. Reviewers enforce this file: a
 - Agent skills (agentskills.io `SKILL.md` format) for one requirements-engineering practice each, anchored to the IREB CPRE Foundation Level syllabus and handbook by section number and public glossary term.
 - Work products as files in the user's repo: CSV registers, Markdown with Mermaid diagrams, decision records, change requests, review reports, trace matrices.
 - Deterministic checks (`packages/re-lint`) that can gate CI: linting, ID and attribute validation, trace coverage, baselines.
-- Bridges to the tools teams already run: OpenSpec and spec-kit, GitHub Issues / Jira / Azure DevOps, ReqIF (DOORS, Polarion, Jama).
+- Bridges to the tools teams already run: OpenSpec, spec-kit and Interlock, GitHub Issues / Jira / Azure DevOps, ReqIF (DOORS, Polarion, Jama).
 - Packaging for Claude Code, OpenAI Codex, GitHub Copilot and Cursor from one source tree.
 - One sample project (`examples/loyalty-points`) on which every skill is demonstrated.
 
