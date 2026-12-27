@@ -6,7 +6,8 @@ This file describes the template in our own words. It does not reproduce Interlo
 
 ## File and command
 
-- Path: `<root>/.claude/handoff/explore-<change>-<YYYYMMDD>-<HHMMSS>.md`; with `--date` the time part is `000000`. Interlock matches the newest brief for a change.
+- Path: `<root>/.claude/handoff/explore-<change>-<YYYYMMDD>-<HHMMSS>.md`; with `--date` the time part is `000000`. Each run with a new stamp adds a file, and nothing removes the older ones.
+- Without `--brief`, Interlock matches the newest brief for a change, even when the register has changed since or a later run was refused. Always pass `--brief <path>`, and delete the older briefs of a change after a new hand-off or a rollback.
 - The script prints `next: /interlock:spec --brief <path> <change>`. `<path>` is relative to the root, so run the command in a session started in the root (with `--out DIR`, in `DIR`). `DIR` must be the folder that holds `openspec/`: the script also looks there for the existing specs and open changes.
 - Title line: `# Explore Brief: <change>`, followed by one generated-by comment that names the register, the date, the template version, the IDs handed off and the override flags.
 - Nothing under `openspec/` or `specs/` is written.
@@ -18,9 +19,9 @@ The ten level-2 headings, in this order, with what the target puts in each and w
 | Section | What the target puts there | What the reader does with it |
 | --- | --- | --- |
 | Meta | Six lines: `mode: conversational-capture`, `topic`, `created`, `suggested_change_name`, `related_change`, `batch_plan: none` | Takes the change name from it and checks whether a change already exists |
-| Problem / Intent | The `Draft:` line, the Why drafted from the rationales, the sentence that the register owns the requirement text | Uses it as the intent of the proposal |
+| Problem / Intent | The `Draft:` line, the Why drafted from the rationales, the sentence that names the files that own the requirement text: the register, and a stories file for a row that only it defines | Uses it as the intent of the proposal |
 | Codebase Findings | That no source code was read, the instruction to explore, the existing capability specs a row lands in | Reads it as code evidence, so it must say that there is none |
-| Critical Files | The register, stories files, `verification.csv`, `glossary.md`, `context.md` and capability specs that exist, each with a reason | Opens these first |
+| Critical Files | The register, the stories files that define a row or hold its criteria, `verification.csv`, `glossary.md`, `context.md` and capability specs that exist, each with a reason | Opens these first |
 | Options Considered | One line: the requirements fix what to build; design options are the implementer's | Does not reopen what to build |
 | Recommended Direction | The copy rule, one fenced block per capability, the Constraints and Quality Requirements table, the Traceability table | Writes the delta specs, proposal and tasks from it |
 | Assumptions Made | `- Dn (agent_resolved): <text> Evidence: <pointer>` for each capability name and for derived scenarios, or `None.` | Each becomes an `agent_resolved` ledger row with its id kept; a row without evidence is invalid and blocks |

@@ -19,6 +19,8 @@ Draft: confirm this paragraph with the requirement owner.
 
 The requirement text is owned by `{workspace}/requirements.csv`; change it there and hand it off again.
 
+{Name the stories file as well, or instead, when it is the only file that defines a selected row.}
+
 ## Codebase Findings
 
 - This brief comes from the requirements workspace. No source code was read.
@@ -28,7 +30,7 @@ The requirement text is owned by `{workspace}/requirements.csv`; change it there
 ## Critical Files
 
 - `{workspace}/requirements.csv`: the register; it owns the requirement text
-- `{workspace}/stories/{file}.md`: acceptance criteria of {R-ID}, {R-ID}
+- `{workspace}/stories/{file}.md`: {only when it alone defines a selected row: the text of R-ID; }acceptance criteria of {R-ID}, {R-ID}
 - {Only the files that exist: verification.csv, glossary.md, context.md and the capability specs above, each as `path`: reason}
 
 ## Options Considered

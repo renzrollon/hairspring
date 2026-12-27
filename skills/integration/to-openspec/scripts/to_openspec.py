@@ -63,7 +63,8 @@ Traceability table. Warnings that do not block: ``strict-keyword`` (no SHALL/MUS
 spec or brief file of the same name is never overwritten without ``--force``.
 
 Exit codes: 0 written (warnings printed), 1 refused (gate, existing output, nothing to hand off),
-2 usage error (also a brief that cannot be written).
+2 usage error (also a brief that cannot be written, or a brief row whose ID the ID pattern matches only in
+part).
 """
 from __future__ import annotations
 
@@ -375,7 +376,16 @@ def living_scenarios(root: Path, capability: str, name: str) -> List[str]:
         return []
     titles: List[str] = []
     inside = False
+    fence = ""  # the opening run of the code fence the line is in
     for line in lines:
+        mark = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if fence:
+            if mark and mark.group(1).startswith(fence) and not mark.group(2).strip():
+                fence = ""
+            continue
+        if mark and not (mark.group(1)[0] == "`" and "`" in mark.group(2)):
+            fence = mark.group(1)
+            continue
         header = re.match(r"^###\s*Requirement:\s*(.+?)\s*$", line)
         if header:
             inside = header.group(1) == name
@@ -548,8 +558,8 @@ def _delta_sections(rows: Sequence[reqio.Row], plan: Dict) -> List[str]:
     return out
 
 
-def _why(rows: Sequence[reqio.Row]) -> str:
-    """The Why paragraph drafted from the rationales, 50 to 1,000 characters."""
+def _why(rows: Sequence[reqio.Row], limit: int = 1000) -> str:
+    """The Why paragraph drafted from the rationales, 50 to ``limit`` characters."""
     rationales: List[str] = []
     for row in rows:
         rationale = _one_line(row.get_str("Rationale"))
@@ -558,8 +568,8 @@ def _why(rows: Sequence[reqio.Row]) -> str:
     why = " ".join(rationales) or "These requirements are agreed in the requirement register."
     if len(why) < 50:
         why += " They are agreed in the requirement register and handed off for implementation."
-    if len(why) > 1000:
-        cut = why[:1000]
+    if len(why) > limit:
+        cut = why[:limit]
         why = cut[:cut.rfind(". ") + 1] if ". " in cut else cut.rsplit(" ", 1)[0]
     return why
 
@@ -742,13 +752,24 @@ def _fence(text: str) -> str:
     return "`" * max(4, longest + 1)
 
 
+def _owners(root: Path, rows: Sequence[reqio.Row]) -> "OrderedDict[str, List[str]]":
+    """``file that defines the row -> IDs``: the register, or a stories file for a row that only it holds."""
+    out: "OrderedDict[str, List[str]]" = OrderedDict()
+    for row in rows:
+        out.setdefault(_relative(row.file, root), []).append(row.get_str("ID"))
+    return out
+
+
 def _critical_files(ws: Path, root: Path, acs: Dict[str, List[Dict]], plan: Dict, unreadable: Sequence[Path]
                     ) -> List[Tuple[str, str]]:
     """``(path relative to the root, why it matters)`` for the files the reader needs."""
     out: List[Tuple[str, str]] = []
     register = ws / "requirements.csv"
+    owners = _owners(root, plan["rows"])
+    owned = owners.pop(_relative(register, root), [])
     if register.is_file():
-        out.append((_relative(register, root), "the register; it owns the requirement text"))
+        what = f"the text of {', '.join(owned)}" if owners and owned else "the requirement text"
+        out.append((_relative(register, root), f"the register; it owns {what}" if owned else "the register"))
     stories: "OrderedDict[str, List[str]]" = OrderedDict()
     for row in plan["rows"]:
         rid = row.get_str("ID")
@@ -756,7 +777,10 @@ def _critical_files(ws: Path, root: Path, acs: Dict[str, List[Dict]], plan: Dict
             ids = stories.setdefault(_relative(ac["file"], root), [])
             if rid not in ids:
                 ids.append(rid)
-    out += [(path, f"acceptance criteria of {', '.join(ids)}") for path, ids in sorted(stories.items())]
+    for path in sorted(set(owners) | set(stories)):
+        reasons = [f"{what} of {', '.join(ids[path])}"
+                   for what, ids in (("the text", owners), ("acceptance criteria", stories)) if path in ids]
+        out.append((path, "; ".join(reasons)))
     verification = ws / "verification.csv"
     if verification.is_file() and verification not in unreadable:
         out.append((_relative(verification, root), "verification methods of the requirements"))
@@ -813,9 +837,10 @@ def render_brief(change: str, title: str, date: str, created: str, root: Path, r
     rows = plan["rows"]
     ids = ", ".join(r.get_str("ID") for r in rows)
     caps: "OrderedDict[str, List[reqio.Row]]" = plan["capabilities"]
+    owners = " and ".join(f"`{path}`" for path in _owners(root, rows))
     why = _why(rows)
-    if why.startswith(("#", "```", "~~~")):
-        why = "\\" + why
+    if why.startswith(("#", "<", "```", "~~~")):  # "<" opens an HTML block, and "<!--" hides what follows
+        why = "\\" + _why(rows, 999)
     out = [f"# Explore Brief: {change}", "",
            f"<!-- {GENERATED_MARK} from {register} on {date}. Template: explore brief of Interlock 1.27.0. "
            f"IDs handed off: {ids}. Override flags: {', '.join(overrides) or 'none'}. -->", "",
@@ -829,7 +854,7 @@ def render_brief(change: str, title: str, date: str, created: str, root: Path, r
            "## Problem / Intent", "",
            "Draft: confirm this paragraph with the requirement owner.", "",
            why, "",
-           f"The requirement text is owned by `{register}`; change it there and hand it off again.", "",
+           f"The requirement text is owned by {owners}; change it there and hand it off again.", "",
            "## Codebase Findings", "",
            "- This brief comes from the requirements workspace. No source code was read.",
            "- Explore the code before writing `design.md` and `tasks.md`, and cite the files you read."]
@@ -981,6 +1006,12 @@ def cmd_openspec(args: argparse.Namespace) -> int:
         dest = root / "specs" / change
         exists = (dest / "spec.md").exists()
     else:
+        # The brief writes IDs outside its data boundaries, so a cell must hold an ID and nothing else.
+        pattern = reqio.id_regex("requirement", schema)
+        partial = [rid for rid in (r.get_str("ID") for r in selected) if not pattern.fullmatch(rid)]
+        if partial:
+            raise UsageError(f"ids.requirement.pattern matches only the start of {_one_line(partial[0])!r}; correct "
+                             "the ID, or make the pattern in schema.json cover the whole ID")
         dest = root / ".claude" / "handoff" / f"explore-{change}-{stamp}.md"
         exists = os.path.exists(dest)  # False, not an error, on a protected folder: the write reports it
     if exists and not args.force:

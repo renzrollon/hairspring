@@ -22,6 +22,13 @@ With `--target interlock-brief`, the system SHALL write exactly one file, `<root
 - **WHEN** the user passes `--out DIR`
 - **THEN** the brief is written under `DIR/.claude/handoff/`
 
+### Requirement: Brief IDs match in full
+For the `interlock-brief` target, the system SHALL refuse with exit code 2, before it writes anything, when the requirement ID pattern of the schema matches only the start of a selected row's ID. The message SHALL name `ids.requirement.pattern` and the ID.
+
+#### Scenario: ID cell with more than an ID
+- **WHEN** `schema.json` sets the pattern `^REQ-\d+`, and the ID cell of a selected row holds `REQ-1 -->` followed by a heading
+- **THEN** the command exits with code 2, stderr names `ids.requirement.pattern` and `REQ-1 -->`, and no file is written under `.claude/handoff/`
+
 ### Requirement: Brief that cannot be written
 When the brief file or its folder cannot be written, the system SHALL print `error: cannot write <path>: <reason>` on stderr and exit with code 2.
 
@@ -54,11 +61,19 @@ Meta SHALL list `mode`, `topic`, `created`, `suggested_change_name`, `related_ch
 - **AND** without `--title` the topic starts with the change name, hyphens turned into spaces and the first letter capitalized
 
 ### Requirement: Intent in the brief
-Problem / Intent SHALL hold a `Draft:` line that asks to confirm the Why with the requirement owner, the Why text drafted from the rationales within the same bounds as the proposal's, and a sentence saying that requirement text is owned by the register.
+Problem / Intent SHALL hold a `Draft:` line that asks to confirm the Why with the requirement owner, the Why text drafted from the rationales within the same bounds as the proposal's, and a sentence naming the files that own the requirement text: the register, and a stories file for a row that only it defines. A Why that would open a heading, a fence or an HTML block SHALL be escaped, within the same bounds.
 
 #### Scenario: Drafted intent
 - **WHEN** `R-040`, whose rationale is "Redemption is why members collect points.", is handed off with other rows
 - **THEN** Problem / Intent has a line that starts `Draft:` and names the requirement owner, then a Why of 50 to 1,000 characters that contains `Redemption is why members collect points (R-040).`, then a sentence that names `requirements/requirements.csv` as the owner of the requirement text
+
+#### Scenario: Row defined in a stories file
+- **WHEN** `R-040` from the register and `R-070`, which only a table in `requirements/stories/till.md` defines, are handed off
+- **THEN** the ownership sentence names `requirements/requirements.csv` and `requirements/stories/till.md`, and Critical Files lists both with the IDs whose text each one owns
+
+#### Scenario: Why that starts like markup
+- **WHEN** the drafted Why starts with `<!--` and has no closing `-->`
+- **THEN** the Why starts with a backslash, and the level-2 headings outside fenced blocks are still exactly the ten sections
 
 ### Requirement: Code findings and critical files
 Codebase Findings SHALL say that no source code was read, SHALL tell the reader to explore the code before writing `design.md` and `tasks.md`, and SHALL name each existing capability spec that a handed-off row lands in. Critical Files SHALL list, with a reason each, the register, those capability specs, and the workspace files the reader needs.
@@ -180,6 +195,7 @@ For the `interlock-brief` target, the system SHALL print five more warnings that
 #### Scenario: Wide selection
 - **WHEN** nine functional rows are handed off, each with a different `cap:` tag
 - **THEN** the brief is written, the command exits with code 0, and stdout and Risks / Gaps both have a `wide-change` warning that names 9 capabilities and the limit of 8
+- **AND** with eight such rows there is no `wide-change` warning
 
 #### Scenario: Change folder already there
 - **WHEN** `openspec/changes/add-voucher-redemption/` exists and the user runs `add-voucher-redemption --target interlock-brief`
@@ -188,6 +204,10 @@ For the `interlock-brief` target, the system SHALL print five more warnings that
 #### Scenario: Living scenario missing from a MODIFIED block
 - **WHEN** the living requirement for `R-041` has the scenario "R-041 main case", and the block for `R-041` has only "R-041 main case (derived from the requirement text)"
 - **THEN** stdout and Risks / Gaps both have a `dropped-scenario` warning that names `R-041` and `R-041 main case`, and the block itself is unchanged
+
+#### Scenario: Only missing titles are named
+- **WHEN** the living requirement for `R-041` has a fenced example with a line that starts with `#`, then one scenario that the block keeps and one that it omits, and the same spec has another requirement
+- **THEN** the `dropped-scenario` warning names only the omitted title: not the kept one, not a heading inside the fence, and not a scenario of the other requirement
 
 #### Scenario: Requirement block without a scenario
 - **WHEN** a handed-off functional row has a criterion with no Given, When or Then step, and its text has no WHEN, IF, WHILE or WHERE clause

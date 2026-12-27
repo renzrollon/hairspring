@@ -90,17 +90,17 @@ This skill never edits `requirements/requirements.csv`, never writes `openspec/s
    - Append `, approved by <name> <date>` to the Traceability Status cell and to the clarification item of each approved exception. For a row approved in spite of a lint error, which has no mark yet, append `; exception: lint error <rule>, approved by <name> <date>` to its Status cell.
    - Append each ID that the lint check dropped to the `Not in this change` table (`| R-047 | lint error weak-word |`). When that entry reads `None.`, the table replaces it.
 7. **Validate.** If the OpenSpec CLI is installed, run `openspec validate <change> --strict --no-interactive` and fix structure only (headings, bullets, lengths), never meaning. Without the CLI, run the checklist in `references/openspec-format.md`. For spec-kit, check the mandatory sections listed in `references/spec-kit-format.md`. For a brief, run the checklist in `references/interlock-brief-format.md`.
-8. **Show and hand off.** Show the file tree and a trace table (R-ID, file, heading or task number). End with what went across, what was left out and why, and the next command for the coding agent. For a brief, give its path and `/interlock:spec --brief <path> <change>`.
+8. **Show and hand off.** Show the file tree and a trace table (R-ID, file, heading or task number). End with what went across, what was left out and why, and the next command for the coding agent. For a brief, give its path and `/interlock:spec --brief <path> <change>`. If `.claude/handoff/` holds older briefs of the same change, name them and suggest deleting them: without `--brief`, Interlock can pick one up and copy requirements that have changed since. Say the same when the gate refuses a re-export. Never delete a brief yourself without the user's OK.
 
 ## Quality checks
 
 - [ ] Every row that went across is `agreed` or was approved by ID; nothing withdrawn, rejected, deferred or `wont` went across.
-- [ ] No requirement block carries a `TBD` or a lint error unless the user approved that ID; exclusions are listed under "Not in this change" and approved exceptions are marked in the "Traceability" table of `proposal.md`.
+- [ ] No requirement block carries a `TBD` or a lint error unless the user approved that ID; exclusions are listed under "Not in this change" and approved exceptions are marked in the "Traceability" table of `proposal.md`, or of the brief.
 - [ ] Every `### Requirement:` heading starts with its R-ID and is followed by `<!-- R-nnn -->`; the text equals `requirements.csv` except for the upper-cased obligation verb.
 - [ ] Every requirement has at least one `#### Scenario:` with a `WHEN` or `GIVEN` step and a `THEN` step; scenarios from acceptance criteria keep their AC ID.
-- [ ] Every quality requirement and constraint is in `proposal.md` under "Constraints and Quality Requirements"; every task line ends with its R-IDs in parentheses.
-- [ ] For a brief: each fenced block equals the register text except the upper-cased obligation word, and every block carries its R-ID.
-- [ ] `openspec validate <change> --strict` passes, or the manual checklist does; any approved `SHOULD`/`MAY` is named as the reason if it does not.
+- [ ] Every quality requirement and constraint is in `proposal.md`, or in the brief, under "Constraints and Quality Requirements". For OpenSpec, every task line ends with its R-IDs in parentheses.
+- [ ] For a brief: each fenced block equals the register text except the upper-cased obligation word, every block carries its R-ID, and the checklist in `references/interlock-brief-format.md` passes.
+- [ ] For OpenSpec: `openspec validate <change> --strict` passes, or the manual checklist does; any approved `SHOULD`/`MAY` is named as the reason if it does not.
 
 ## Hand-offs
 
@@ -119,4 +119,4 @@ Select the `agreed` rows, drop the lint-blocked ones, and run with `--ids <rest>
 - `assets/interlock/explore-brief.md`: the template to fill by hand without Python.
 - `references/handoff-gate.md`: the gate rules and the error-level lint checks to apply by hand when no linter is available. Read it at step 3 if `re-lint` and `requirement-linter` are missing.
 - `references/ireb-anchor.md`: handbook section and glossary terms this skill applies.
-- `examples/`: five loyalty-points requirements and the change folder (and spec-kit spec) they become.
+- `examples/`: five loyalty-points requirements and the change folder, spec-kit spec and Interlock brief they become.

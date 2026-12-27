@@ -8,12 +8,12 @@ Skill definition: [`skills/integration/to-openspec/SKILL.md`](../../skills/integ
 
 ## What it does
 
-It hands agreed requirements to coding agents as an OpenSpec change folder (`proposal.md`, `tasks.md`, `specs/<capability>/spec.md`) as a spec-kit `spec.md`, or as an Interlock explore brief under `.claude/handoff/`. Functional requirements become SHALL requirements with WHEN/THEN scenarios taken from their acceptance criteria. Quality requirements and constraints go into the proposal. Every R-ID stays in headings, scenarios and tasks, so the trace survives implementation. The brief carries the same requirement blocks, fenced, for `/interlock:spec` to copy into its change, and writes nothing under `openspec/`. A gate sits in front: only agreed or explicitly selected rows, with no lint errors or TBDs unless you approve them.
+It hands agreed requirements to coding agents as an OpenSpec change folder (`proposal.md`, `tasks.md`, `specs/<capability>/spec.md`), as a spec-kit `spec.md`, or as an Interlock explore brief under `.claude/handoff/`. Functional requirements become SHALL requirements with WHEN/THEN scenarios taken from their acceptance criteria. Quality requirements and constraints go into the proposal. Every R-ID stays in headings, scenarios and tasks, so the trace survives implementation. The brief carries the same requirement blocks, fenced, for `/interlock:spec` to copy into its change, and writes nothing under `openspec/`. A gate sits in front: only agreed or explicitly selected rows, with no lint errors or TBDs unless you approve them.
 
 ## When to use it
 
 - A reviewed set is ready to build.
-- You say "hand this to OpenSpec", "make an OpenSpec proposal" "export to spec-kit" or "give Interlock a brief".
+- You say "hand this to OpenSpec", "make an OpenSpec proposal", "export to spec-kit" or "give Interlock a brief".
 - Before `/opsx:apply`, `/speckit.plan` or `/interlock:spec` on requirements kept in `requirements/`.
 
 **Skip it** when the set is still draft or was never reviewed. The skill never edits `requirements.csv`, never writes `openspec/specs/` and never writes `design.md`.
@@ -121,6 +121,6 @@ Full example: [`skills/integration/to-openspec/examples/`](../../skills/integrat
 ## What comes next
 
 - The coding agent implements the change with `/opsx:apply add-voucher-redemption`, or `/speckit.clarify`, `/speckit.plan` and `/speckit.tasks`.
-- For a brief, run `/interlock:spec --brief <path> <change>` in a session started in the root; Interlock writes the OpenSpec change from it.
+- For a brief, run `/interlock:spec --brief <path> <change>` in a session started in the root; Interlock writes the OpenSpec change from it. Always pass the path, and delete older briefs of the same change: without `--brief`, Interlock can pick up an outdated one.
 - [`traceability-matrix`](traceability-matrix.md) afterwards, to confirm each R-ID has code and test evidence.
 - Feeds back to [`requirement-phrasing`](requirement-phrasing.md) for blocked rows, [`testability-check`](testability-check.md) for rows without a scenario source, and [`change-impact`](change-impact.md) when a re-export changes requirements that are already implemented.

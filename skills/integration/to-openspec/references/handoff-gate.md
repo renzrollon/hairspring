@@ -8,7 +8,7 @@ A tool hand-off is where a vague requirement turns into code that does the wrong
 | --- | --- |
 | `Status=agreed` | yes (the default selection, `--status agreed`) |
 | `Status=implemented` or `verified`, named by ID | yes (a re-export, for example after a change request) |
-| `Status=draft` or `proposed`, named by ID | only after the user approves that ID (`--allow-draft`); the script writes `draft; exception: not-agreed` in the Status cell of `proposal.md` → "Traceability", and you append `, approved by <name> <date>` |
+| `Status=draft` or `proposed`, named by ID | only after the user approves that ID (`--allow-draft`); the script writes `draft; exception: not-agreed` in the Status cell of the "Traceability" table (in `proposal.md`, or in the brief for `interlock-brief`), and you append `, approved by <name> <date>` |
 | `Status=deferred`, `rejected`, `withdrawn` | never |
 | `Priority=wont` | never |
 
