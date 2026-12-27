@@ -7,7 +7,7 @@ This file describes the template in our own words. It does not reproduce Interlo
 ## File and command
 
 - Path: `<root>/.claude/handoff/explore-<change>-<YYYYMMDD>-<HHMMSS>.md`; with `--date` the time part is `000000`. Interlock matches the newest brief for a change.
-- The script prints `next: /interlock:spec --brief <path> <change>`. `<path>` is relative to the root, so run the command in a session started in the root (with `--out DIR`, in `DIR`).
+- The script prints `next: /interlock:spec --brief <path> <change>`. `<path>` is relative to the root, so run the command in a session started in the root (with `--out DIR`, in `DIR`). `DIR` must be the folder that holds `openspec/`: the script also looks there for the existing specs and open changes.
 - Title line: `# Explore Brief: <change>`, followed by one generated-by comment that names the register, the date, the template version, the IDs handed off and the override flags.
 - Nothing under `openspec/` or `specs/` is written.
 
